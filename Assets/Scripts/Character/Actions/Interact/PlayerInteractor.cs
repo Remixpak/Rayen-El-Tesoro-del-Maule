@@ -11,6 +11,7 @@ public class PlayerInteractor : MonoBehaviour
     [Header("Detección")]
     [SerializeField] private string npcTag = "NPC"; // tag de los NPC
     [SerializeField] private string chestTag = "Chest"; // tag de los cofres
+    [SerializeField] private string shopTag = "Shop";
     [SerializeField] private float interactRange = 2.5f; // distancia maxima
     [SerializeField] private LayerMask interactMask = ~0; // capas donde busca
 
@@ -28,7 +29,8 @@ public class PlayerInteractor : MonoBehaviour
 
     public bool CanInteract => currentTarget != null; // true si hay algo cerca
     public GameObject CurrentTarget => currentTarget; // devuelve el objetivo actual
-    public bool CurrentIsChest => currentTarget != null && currentTarget.CompareTag(chestTag); // true si es cofre
+    public bool CurrentIsChest => currentTarget != null &&
+        (currentTarget.CompareTag(chestTag) || currentTarget.CompareTag(shopTag));
 
     public event Action<GameObject> TalkedToNpc;
 
@@ -97,7 +99,15 @@ public class PlayerInteractor : MonoBehaviour
     // es interactuable si es un NPC o un cofre abrible
     private bool IsInteractable(Collider col)
     {
-        if (col.CompareTag(npcTag)) return true;
+        if (col.CompareTag(npcTag))
+        {
+            return true;
+        }
+
+        if (col.CompareTag(shopTag))
+        {
+            return true;
+        }
 
         if (col.CompareTag(chestTag))
         {
@@ -118,19 +128,31 @@ public class PlayerInteractor : MonoBehaviour
     // actua segun sea cofre o NPC
     private void Interact(GameObject target)
     {
+        // 1. Si es Cofre
         if (target.CompareTag(chestTag))
         {
             Chest chest = target.GetComponentInParent<Chest>();
             if (chest != null)
             {
-                
                 if (sfx != null) sfx.InteractChest();
-
                 chest.Open();
             }
             return;
         }
 
+        // 3. Si es Tienda
+        if (target.CompareTag(shopTag))
+        {
+            ShopInteractable shop = target.GetComponent<ShopInteractable>();
+            if (shop != null)
+            {
+                if (sfx != null) sfx.Interact();
+                shop.Interact();
+            }
+            return;
+        }
+
+        // 4. Si es NPC (Dialogo)
         Talk(target);
     }
 
@@ -138,6 +160,14 @@ public class PlayerInteractor : MonoBehaviour
     private void Talk(GameObject npc)
     {
         TalkedToNpc?.Invoke(npc);
+
+        ShopInteractable shop = npc.GetComponent<ShopInteractable>();
+
+        if(shop !=null)
+        {
+            shop.Interact();
+            return;
+        }
 
         NpcDialog dialog = npc.GetComponentInParent<NpcDialog>();
 

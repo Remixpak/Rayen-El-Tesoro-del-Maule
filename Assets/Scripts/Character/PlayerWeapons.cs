@@ -116,6 +116,13 @@ public class PlayerWeapons : MonoBehaviour
             GameManager.Instance.weapon = WeaponType.gun;
         }
 
+        //mantenemos el estado del arma al entrar o salir de una escena
+        if(GameManager.Instance != null)
+        {
+            GameManager.Instance.weapon = type;
+        }
+
+
         if (playAnimation && animator != null)
         {
             if (type == WeaponType.Scythe)

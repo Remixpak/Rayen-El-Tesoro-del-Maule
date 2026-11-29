@@ -42,9 +42,12 @@ public class PlayerAttack : MonoBehaviour
 
     private PlayerAudio sfx;
 
+    private PlayerStats stats;
+
     private void Awake()
     {
         sfx = GetComponent<PlayerAudio>();
+        stats = GetComponent<PlayerStats>();
 
         // Calculamos los hashes de los 3 triggers del combo
         attackHashes = new int[] {
@@ -77,6 +80,15 @@ public class PlayerAttack : MonoBehaviour
             comboStep = 0;
         }
     }
+
+
+    // daño base mas el bonus de las mejoras compradas en la tienda
+    private float GetDamage()
+    {
+        float bonus = stats != null ? stats.ScytheDamageBonus : 0f;
+        return damage + bonus;
+    }
+
 
     public void TryAttack()
     {
@@ -194,7 +206,7 @@ public class PlayerAttack : MonoBehaviour
 
             if (sfx != null) sfx.AttackSwing(); // Sonido de impacto en el enemigo
 
-            target.TakeDamage(damage, dir.normalized);
+            target.TakeDamage(GetDamage(), dir.normalized);
         }
     }
 

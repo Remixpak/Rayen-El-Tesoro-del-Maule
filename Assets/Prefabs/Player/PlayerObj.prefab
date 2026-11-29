@@ -1775,7 +1775,7 @@ MonoBehaviour:
   m_ActionEvents: []
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
-  m_DefaultActionMap: Player
+  m_DefaultActionMap: df70fa95-8a34-4494-b137-73ab6b9c7d37
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
 --- !u!114 &4154455687953231677
@@ -1936,10 +1936,11 @@ MonoBehaviour:
   startHealth: 100
   startAmmo: 6
   startGold: 0
+  healthUpgradeAmount: 50
+  ammoUpgradeAmount: 3
+  scytheUpgradeAmount: 25
   collectPickups: 1
-  gameOverScreen: {fileID: 0}
-  animator: {fileID: 0}
-  DeathAnimationDuration: 2.2
+  deathScreen: {fileID: 0}
 --- !u!114 &3649526715996950173
 MonoBehaviour:
   m_ObjectHideFlags: 0

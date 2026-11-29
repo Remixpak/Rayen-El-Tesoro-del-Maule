@@ -2310,6 +2310,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 703619946}
     - target: {fileID: 4198810244797799076, guid: a21918bb3a85b2b47b3a012ac1fa0b0d, type: 3}
+      propertyPath: deathScreen
+      value: 
+      objectReference: {fileID: 703619946}
+    - target: {fileID: 4198810244797799076, guid: a21918bb3a85b2b47b3a012ac1fa0b0d, type: 3}
       propertyPath: gameOverScreen
       value: 
       objectReference: {fileID: 703619946}

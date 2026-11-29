@@ -58,7 +58,15 @@ public class GameManager : MonoBehaviour
     public static int Health => Data.health;
     public static int Ammo => Data.ammo;
 
-    public  WeaponType weapon = Data.WEquiped;
+    // lo actualize para que lea y escriba en gamedata para mantener el estado del arma actual
+    public  WeaponType weapon
+    {
+        get => Data.WEquiped;
+        set => Data.WEquiped = value;
+    }
+
+
+
 
     #region Misiones
     public Misiones MisionesState = Misiones.guadridaCuatreros;
