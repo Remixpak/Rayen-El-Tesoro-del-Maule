@@ -689,15 +689,15 @@ PrefabInstance:
     - target: {fileID: 2475979984570394181, guid: c7a0ba9a8992b8546a1fb5fa63ea8407, type: 3}
       propertyPath: stats
       value: 
-      objectReference: {fileID: 1349190422}
+      objectReference: {fileID: 0}
     - target: {fileID: 2967114049053231135, guid: c7a0ba9a8992b8546a1fb5fa63ea8407, type: 3}
       propertyPath: keyInventory
       value: 
-      objectReference: {fileID: 1349190420}
+      objectReference: {fileID: 0}
     - target: {fileID: 3114503921184714195, guid: c7a0ba9a8992b8546a1fb5fa63ea8407, type: 3}
       propertyPath: stats
       value: 
-      objectReference: {fileID: 1349190422}
+      objectReference: {fileID: 0}
     - target: {fileID: 6907198627050488279, guid: c7a0ba9a8992b8546a1fb5fa63ea8407, type: 3}
       propertyPath: m_Name
       value: HUDCanvas
@@ -705,7 +705,7 @@ PrefabInstance:
     - target: {fileID: 7304302653775506897, guid: c7a0ba9a8992b8546a1fb5fa63ea8407, type: 3}
       propertyPath: stats
       value: 
-      objectReference: {fileID: 1349190422}
+      objectReference: {fileID: 0}
     - target: {fileID: 7450966741967596716, guid: c7a0ba9a8992b8546a1fb5fa63ea8407, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -2204,7 +2204,7 @@ PrefabInstance:
     - target: {fileID: 842998613834762492, guid: 0c1bd3de57022274a9c45d4d2e09cb01, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 1349190418}
+      objectReference: {fileID: 0}
     - target: {fileID: 842998613834762492, guid: 0c1bd3de57022274a9c45d4d2e09cb01, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -4990,7 +4990,7 @@ PrefabInstance:
     - target: {fileID: 842998613834762492, guid: 0c1bd3de57022274a9c45d4d2e09cb01, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 1349190418}
+      objectReference: {fileID: 0}
     - target: {fileID: 842998613834762492, guid: 0c1bd3de57022274a9c45d4d2e09cb01, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -5192,7 +5192,7 @@ PrefabInstance:
     - target: {fileID: 842998613834762492, guid: 0c1bd3de57022274a9c45d4d2e09cb01, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 1349190418}
+      objectReference: {fileID: 0}
     - target: {fileID: 842998613834762492, guid: 0c1bd3de57022274a9c45d4d2e09cb01, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -6493,33 +6493,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3714110982857529644, guid: f853dc9ae91cfd7439a14fda568fe493, type: 3}
   m_PrefabInstance: {fileID: 1349054751}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &1349190418 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3485930920486029793, guid: a21918bb3a85b2b47b3a012ac1fa0b0d, type: 3}
-  m_PrefabInstance: {fileID: 1549095313}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1349190420 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6217746695281948232, guid: a21918bb3a85b2b47b3a012ac1fa0b0d, type: 3}
-  m_PrefabInstance: {fileID: 1549095313}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4c38b39fff3f4e439a96c8cbd2dab42, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KeyInventory
---- !u!114 &1349190422 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3886673930327023816, guid: a21918bb3a85b2b47b3a012ac1fa0b0d, type: 3}
-  m_PrefabInstance: {fileID: 1549095313}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ab0e881fb40a2b46a68b56ecb84c8d1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
 --- !u!4 &1358674897 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5091428570890987236, guid: 1cda8e1c2f24b55438e9b725a1a53756, type: 3}
@@ -7568,6 +7541,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 57c20e0de8e1ac841a39be6d1d684f66, type: 3}
+--- !u!114 &1488123126 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6300599208974864677, guid: 57c20e0de8e1ac841a39be6d1d684f66, type: 3}
+  m_PrefabInstance: {fileID: 1488123125}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ad2622d4d8e1614fa747673c047acfe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogManager
 --- !u!4 &1491043472 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 536304137980966281, guid: 95562bab35881714781a678e57a95596, type: 3}
@@ -7730,6 +7714,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 3319031041391981715, guid: a21918bb3a85b2b47b3a012ac1fa0b0d, type: 3}
+      propertyPath: dialogManager
+      value: 
+      objectReference: {fileID: 1488123126}
     - target: {fileID: 3485930920486029793, guid: a21918bb3a85b2b47b3a012ac1fa0b0d, type: 3}
       propertyPath: m_LocalPosition.x
       value: -25.3
@@ -7742,6 +7730,14 @@ PrefabInstance:
       propertyPath: gameOverScreen
       value: 
       objectReference: {fileID: 46117364}
+    - target: {fileID: 4198810244797799076, guid: a21918bb3a85b2b47b3a012ac1fa0b0d, type: 3}
+      propertyPath: gameOverScreen
+      value: 
+      objectReference: {fileID: 46117364}
+    - target: {fileID: 4198810244797799076, guid: a21918bb3a85b2b47b3a012ac1fa0b0d, type: 3}
+      propertyPath: DeathAnimationDuration
+      value: 2.2
+      objectReference: {fileID: 0}
     - target: {fileID: 4313790326914109815, guid: a21918bb3a85b2b47b3a012ac1fa0b0d, type: 3}
       propertyPath: detectRadius
       value: 50
@@ -7780,11 +7776,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8323987093676559634, guid: a21918bb3a85b2b47b3a012ac1fa0b0d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -21.309341
+      value: 33.41696
       objectReference: {fileID: 0}
     - target: {fileID: 8323987093676559634, guid: a21918bb3a85b2b47b3a012ac1fa0b0d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.9621835
+      value: -1.4504185
       objectReference: {fileID: 0}
     - target: {fileID: 8673939874118932799, guid: a21918bb3a85b2b47b3a012ac1fa0b0d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8728,23 +8724,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6963439834174187761, guid: a9bd74e1b85f2d4448806aac835e8919, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -583.97235
+      value: -529.24603
       objectReference: {fileID: 0}
     - target: {fileID: 6963439834174187761, guid: a9bd74e1b85f2d4448806aac835e8919, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.1970005
+      value: -2.7904453
       objectReference: {fileID: 0}
     - target: {fileID: 6963439834174187761, guid: a9bd74e1b85f2d4448806aac835e8919, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1086.9484
+      value: 1083.5358
       objectReference: {fileID: 0}
     - target: {fileID: 6963439834174187761, guid: a9bd74e1b85f2d4448806aac835e8919, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.6650712
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6963439834174187761, guid: a9bd74e1b85f2d4448806aac835e8919, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.74678004
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8136591456754769688, guid: a9bd74e1b85f2d4448806aac835e8919, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8935,7 +8931,7 @@ PrefabInstance:
     - target: {fileID: 842998613834762492, guid: 0c1bd3de57022274a9c45d4d2e09cb01, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 1349190418}
+      objectReference: {fileID: 0}
     - target: {fileID: 2419019378615055726, guid: 0c1bd3de57022274a9c45d4d2e09cb01, type: 3}
       propertyPath: m_Name
       value: Pistolero (3)
@@ -9425,7 +9421,7 @@ PrefabInstance:
     - target: {fileID: 8273834627746693775, guid: ed0da22c2d37aa34286428bf7f89de90, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 1349190418}
+      objectReference: {fileID: 0}
     - target: {fileID: 8273834627746693775, guid: ed0da22c2d37aa34286428bf7f89de90, type: 3}
       propertyPath: maxBodyHealth
       value: 800

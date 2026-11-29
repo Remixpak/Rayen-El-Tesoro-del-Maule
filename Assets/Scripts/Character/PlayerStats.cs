@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using System.Collections;
 
 // gestiona la vida, la municion y el oro del jugador
 // los valores viven en GameSession.Data (sobreviven entre escenas y se podran guardar) y este script avisa con eventos cuando cambian
@@ -20,6 +21,12 @@ public class PlayerStats : MonoBehaviour
     [SerializeField] private bool collectPickups = true; // si esta activo, escucha los premios recogidos (Pickup.Collected)
     [Header("Pantalal de muerte")]
     [SerializeField] private MenuScreen gameOverScreen; // pantalla que se abre al morir (DeathScreen)
+
+    [Header("animacion")]
+    [SerializeField] private Animator animator;
+    [SerializeField] private float DeathAnimationDuration = 2f;
+    private int deathHash;
+
 
     private PlayerAudio sfx;
 
@@ -74,6 +81,15 @@ public class PlayerStats : MonoBehaviour
     {
         playerMovement = GetComponent<PlayerMovement>(); //buscamos la referencia del movimiento del jugador
         sfx = GetComponent<PlayerAudio>();//buscamos la referencia del jugador automaticamente
+
+
+        if(animator == null)
+        {
+            animator = GetComponent<Animator>();
+        }
+        deathHash = Animator.StringToHash("Death");
+
+
         GameData data = GameManager.Data;
 
         if (!data.statsInitialized)
@@ -153,8 +169,19 @@ public class PlayerStats : MonoBehaviour
         if (data.health <= 0)
         {
             Debug.Log("[Player] La vida llegó a 0: el jugador ha muerto.", this);
+
+            if(animator != null)
+            {
+                animator.SetTrigger(deathHash);
+            }
+            if(playerMovement != null)
+            {
+                playerMovement.enabled = false;
+            }
+
+
             Died?.Invoke();
-            ShowDeathScreen();
+            StartCoroutine(DeathRoutine());
         }
         else if (sfx != null)
         {
@@ -180,6 +207,14 @@ public class PlayerStats : MonoBehaviour
         }
 
         manager.Open(gameOverScreen);
+    }
+
+    private IEnumerator DeathRoutine()
+    {
+
+        yield return new WaitForSecondsRealtime(DeathAnimationDuration);
+
+        ShowDeathScreen();
     }
 
 

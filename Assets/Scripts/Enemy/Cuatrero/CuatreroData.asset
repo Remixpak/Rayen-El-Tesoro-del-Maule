@@ -25,6 +25,7 @@ MonoBehaviour:
   reloadTime: 3
   safeDistance: 30
   attackRange: 20
+  damage: 10
   hitMask:
     serializedVersion: 2
     m_Bits: 4294967295

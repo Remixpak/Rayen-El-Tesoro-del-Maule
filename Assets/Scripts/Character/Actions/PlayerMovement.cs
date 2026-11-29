@@ -37,6 +37,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float dodgeInvulnerableFraction = 0.6f; // frames de invulnerabilidad 
 
 
+    [Header("Animacion")]
+    [SerializeField] private Animator animator;
+    private int dodgeHash;
+
     private float verticalVelocity; // velocidad vertical del jugador (gravedad y salto)
     private float turnSmoothVelocity; // velocidad de suavizado para la rotacion del jugador
     private float yaw, pitch; // rotacion de la camara en los ejes Y y X
@@ -68,6 +72,14 @@ public class PlayerMovement : MonoBehaviour
             enabled = false;
             return;
         }
+
+        if(animator == null)
+        {
+            animator = GetComponent<Animator>();
+        }
+
+        dodgeHash = Animator.StringToHash("Dodge");
+
         cameraTransform = Camera.main.transform;
 
         currentSpeed = playerSpeed; // inicializamos la velocidad
@@ -239,6 +251,12 @@ public class PlayerMovement : MonoBehaviour
         dodgeTimer = 0f;
 
         sfx.Dodge();
+
+        if(animator != null)
+        {
+            animator.SetTrigger(dodgeHash);
+        }
+
 
         Vector3 local = transform.InverseTransformDirection(dodgeDir);
         Vector2 localDir = new Vector2(local.x, local.z);
