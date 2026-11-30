@@ -1,66 +1,81 @@
 using UnityEngine;
 using System;
 
-public enum WeaponType { Scythe, gun} // enumerator con los dos tipos de armas que puede tener el jugador
+public enum WeaponType { Scythe, gun } // Enumerator con los dos tipos de armas
 
 [RequireComponent(typeof(PlayerInputHandler))]
 public class PlayerWeapons : MonoBehaviour
 {
     [Header("Armas")]
-    [SerializeField] private WeaponType startWeapon = WeaponType.Scythe; // iniciamos con la hoz como arma principal
-    [SerializeField] private GameObject ScytheModel; // objeto visual hoz (poner sprite real ya que es un cubo mientras)
-    [SerializeField] private GameObject gunModel;// mismo caso
+    [SerializeField] private WeaponType startWeapon = WeaponType.Scythe; // Iniciamos con la hoz
+    [SerializeField] private GameObject ScytheModel;
+    [SerializeField] private GameObject gunModel;
 
-    private PlayerInputHandler inputs; // referencia al script de inputs del jugador 
-    private PlayerAttack scythe; //referencia al scrypt que maneja el ataque melee
-    private PlayerShooting gun; // referencia al script que maneja el disparo del arma
+    [Header("Animación")]
+    [SerializeField] private Animator animator;
+    [SerializeField] private string drawScytheTrigger = "DrawScythe";
+    [SerializeField] private string drawShotgunTrigger = "DrawShotgun";
 
-    public WeaponType Current { get; private set; } // arma actual del jugador 
+    private PlayerInputHandler inputs;
+    private PlayerAttack scythe;
+    private PlayerShooting gun;
+    private PlayerAudio sfx;
 
-    //para que el UI o las animaciones sepan del cambio de arma
+    private int scytheHash;
+    private int shotgunHash;
+
+    public WeaponType Current { get; private set; }
+
+    // Para que el UI o las animaciones sepan del cambio de arma
     public event Action<WeaponType> WeaponChanged;
 
     private void Awake()
     {
-        //tomamos las referencias  a los scripts que estan en el mismo gameobject
+        sfx = GetComponent<PlayerAudio>();
+
+        // Tomamos las referencias a los scripts en el mismo gameobject
         inputs = GetComponent<PlayerInputHandler>();
         scythe = GetComponent<PlayerAttack>();
         gun = GetComponent<PlayerShooting>();
+
+        // Si no asignaste el Animator en el Inspector, lo busca automáticamente
+        if (animator == null) animator = GetComponent<Animator>();
+
+        // Calculamos los hashes de los triggers una sola vez para mejor rendimiento
+        scytheHash = Animator.StringToHash(drawScytheTrigger);
+        shotgunHash = Animator.StringToHash(drawShotgunTrigger);
     }
 
-    //al empezar el juego ponemos esa arma inicial
-    //private void Start() => SetWeapon(GameManager.Instance.weapon);
-   private void Start()
+    private void Start()
     {
         // Verificamos de forma segura si el GameManager ya se inicializó
         if (GameManager.Instance != null)
         {
-            SetWeapon(GameManager.Instance.weapon);
+            SetWeapon(GameManager.Instance.weapon, false); // false = no animar al inicio
         }
         else
         {
-            // Si por alguna razón el GameManager aún no existe, usamos el arma por defecto
-            SetWeapon(startWeapon);
+            SetWeapon(startWeapon, false); // false = no animar al inicio
         }
     }
 
     private void Update()
     {
-        if (inputs.swtichWeapon)//si el jugador presiona el boton cambia el arma 
+        if (inputs.swtichWeapon) // Si el jugador presiona el botón cambia el arma 
         {
             inputs.swtichWeapon = false;
 
-            if (scythe == null || !scythe.isAttacking) //solo permitimos cambiar el arma si es que no esta atacando 
+            if (scythe == null || !scythe.isAttacking) // Solo permitimos cambiar si no está atacando
             {
                 SwitchWeapon();
             }
         }
 
-        if (inputs.attack) // si el jugador ataca se consume el input para no repetirlo 
+        if (inputs.attack) // Si el jugador ataca se consume el input
         {
             inputs.attack = false;
 
-            switch (Current) //segun el arma actual se ataca de una forma u otra 
+            switch (Current) // Según el arma actual, se ataca de una forma u otra
             {
                 case WeaponType.Scythe:
                     scythe?.TryAttack();
@@ -72,19 +87,23 @@ public class PlayerWeapons : MonoBehaviour
         }
     }
 
-    //cambia el arma 
+    // Cambia el arma 
     private void SwitchWeapon()
     {
-        SetWeapon(Current == WeaponType.Scythe ? WeaponType.gun : WeaponType.Scythe);
+        if (sfx != null)
+        {
+            sfx.SwitchWeapon();
+        }
+
+        // Al cambiar, pasamos 'true' para que reproduzca la animación
+        SetWeapon(Current == WeaponType.Scythe ? WeaponType.gun : WeaponType.Scythe, true);
     }
 
-    //aplica el arma nueva cambiando su modelo y avisa a quien escuche el evento
-    private void SetWeapon(WeaponType type)
+    // Aplica el arma nueva, cambia su modelo y avisa a quien escuche el evento
+    private void SetWeapon(WeaponType type, bool playAnimation = false)
     {
-        Current = type; //guardamos el arma actual 
+        Current = type; 
 
-
-        //activamos el modelo del arma 
         if (ScytheModel != null)
         {
             ScytheModel.SetActive(type == WeaponType.Scythe);
@@ -97,10 +116,26 @@ public class PlayerWeapons : MonoBehaviour
             GameManager.Instance.weapon = WeaponType.gun;
         }
 
-        //Debug.Log($"Se cambió el arma actual a: {type}"); // feedback para asegurarse que se cambio
+        //mantenemos el estado del arma al entrar o salir de una escena
+        if(GameManager.Instance != null)
+        {
+            GameManager.Instance.weapon = type;
+        }
 
-        WeaponChanged?.Invoke(type); //lanzamos el evento para que otros scripts lo escuchen 
+
+        if (playAnimation && animator != null)
+        {
+            if (type == WeaponType.Scythe)
+            {
+                animator.SetTrigger(scytheHash);
+            }
+            else if (type == WeaponType.gun)
+            {
+                animator.SetTrigger(shotgunHash);
+            }
+        }
+
+        // Lanzamos el evento para que otros scripts (como la UI) lo escuchen 
+        WeaponChanged?.Invoke(type);
     }
-
-
 }

@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using UnityEngine;
+
 
 public enum PihuchenState
 {
@@ -12,11 +14,14 @@ public enum PihuchenState
 
 public class Pihuchen : MonoBehaviour, IDamageable
 {
+
+    public event Action OnDefeated;
     [Header("Vida del Cuerpo")]
     [SerializeField] private float maxBodyHealth = 800f;
     private float currentBodyHealth;
 
     [Header("Configuración de Movimiento y Combate")]
+
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float attackRange = 15f;
     [SerializeField] private float attackCooldown = 3f;
@@ -105,10 +110,17 @@ public class Pihuchen : MonoBehaviour, IDamageable
         GetNewRandomDirection();
     }
 
+    private void Start()
+    {
+        player = GameManager.Instance.player.transform;
+        SyncPlayerTarget("Start");
+    }
+
     private void Update()
     {
+    
         if (player == null) return;
-
+        SyncPlayerTarget("Update");
         attackTimer += Time.deltaTime;
 
         CheckWingsStatus();
@@ -117,6 +129,38 @@ public class Pihuchen : MonoBehaviour, IDamageable
     }
 
     #endregion
+
+    #region sync
+    [Header("Debug Objetivo")]
+[SerializeField] private bool logTargetDebug = true;
+private Transform lastLoggedPlayer;
+
+private void SyncPlayerTarget(string reason)
+{
+    GameObject gmPlayer = GameManager.Instance != null ? GameManager.Instance.player : null;
+    Transform targetTransform = gmPlayer != null ? gmPlayer.transform : player;
+
+    if (targetTransform != null && targetTransform != player)
+    {
+        player = targetTransform;
+    }
+
+    if (logTargetDebug && player != lastLoggedPlayer)
+    {
+        lastLoggedPlayer = player;
+        string gmName = gmPlayer != null ? $"{gmPlayer.name} (id:{gmPlayer.GetInstanceID()})" : "null";
+        string pName = player != null ? $"{player.name} (id:{player.GetInstanceID()})" : "null";
+        Vector3 pPos = player != null ? player.position : Vector3.zero;
+        Vector3 pRootPos = player != null ? player.root.position : Vector3.zero;
+
+        Debug.Log(
+            $"[Pihuchen TargetSync | {reason}] Boss='{name}' BossPos={transform.position} | " +
+            $"Player='{pName}' Pos={pPos} RootPos={pRootPos} | GM.player='{gmName}'",
+            this
+        );
+    }
+}
+#endregion
 
     #region Alas
 
@@ -225,15 +269,16 @@ public class Pihuchen : MonoBehaviour, IDamageable
         timeAwayFromPlayer = 0f;
         consecutiveAttacks++;
 
-        if (Random.value > 0.5f || fireCount >= 3)
+        if (UnityEngine.Random.value > 0.5f || fireCount >= 3)
         {
             currentState = PihuchenState.WindGustTelegraph;
             actionRoutine = StartCoroutine(WindGustRoutine());
             airGutsCount++;
             fireCount=0;
         }
-        else if(Random.value < 0.5f || airGutsCount >= 3)
+        else if(UnityEngine.Random.value < 0.5f || airGutsCount >= 3)
         {
+            Debug.Log("Fuegooooooooo");
             currentState = PihuchenState.FireBeamAttack;
             actionRoutine = StartCoroutine(FireBeamRoutine());
             fireCount++;
@@ -283,6 +328,17 @@ public class Pihuchen : MonoBehaviour, IDamageable
     private void SpawnAirGusts()
     {
         if (airMuzzles == null || airGustPrefab == null) return;
+
+        Vector3 gustTarget = player != null ? player.position : Vector3.zero;
+        if (logTargetDebug)
+        {
+            Debug.Log(
+                $"[Pihuchen AirGust] BossPos={transform.position} | Player='{player?.name}' " +
+                $"PlayerPos={gustTarget} | PlayerRootPos={player?.root.position}",
+                this
+            );
+        }
+
         Debug.Log("disparando rafaga");
         foreach (Transform muzzle in airMuzzles)
         {
@@ -290,7 +346,7 @@ public class Pihuchen : MonoBehaviour, IDamageable
 
             GameObject gust = Instantiate(airGustPrefab, muzzle.position, Quaternion.identity);
             AirGustProjectile projectile = gust.GetComponent<AirGustProjectile>();
-            if (projectile != null) projectile.Initialize(player.position);
+            if (projectile != null) projectile.Initialize(gustTarget);
         }
     }
 
@@ -299,24 +355,24 @@ public class Pihuchen : MonoBehaviour, IDamageable
         isPerformingAction = true;
         SetBeamActive(true);
 
-        // 1. Calculamos el punto de mira hacia el jugador UNA SOLA VEZ al iniciar el disparo
+        bool hasDealtBeamDamage = false;
         Vector3 fixedAimPoint = player.position + Vector3.up * aimHeightOffset;
 
-        if (debugBeam)
+        if (debugBeam || logTargetDebug)
         {
             Vector3 dbgOrigin = fireMuzzle != null ? fireMuzzle.position : transform.position;
-            Debug.Log($"[Pihuchen] ¡Disparando rayo estático hacia la posición: {fixedAimPoint}!");
+            Debug.Log(
+                $"[Pihuchen BeamStart] MuzzlePos={dbgOrigin} | FixedAimPoint={fixedAimPoint} | " +
+                $"Player='{player.name}' PlayerPos={player.position} | GM.playerPos={GameManager.Instance?.player?.transform.position}",
+                this
+            );
         }
 
         float elapsed = 0f;
         while (elapsed < fireBeamDuration)
         {
-            // Opcional: Si quieres que el enemigo siga rotando hacia el jugador mientras dispara, 
-            // puedes dejar FacePlayerSmoothly(). Si quieres que también se quede quieto apuntando, bórralo de aquí.
-            FacePlayerSmoothly(); 
-
-            // 2. Actualizamos el rayo usando siempre el mismo punto fijo que guardamos al principio
-            UpdateBeam(fixedAimPoint);
+            FacePlayerSmoothly();
+            UpdateBeam(fixedAimPoint, ref hasDealtBeamDamage);
 
             elapsed += Time.deltaTime;
             yield return null;
@@ -326,30 +382,29 @@ public class Pihuchen : MonoBehaviour, IDamageable
         FinishAction();
     }
 
-    private void UpdateBeam(Vector3 aimPoint)
+    private void UpdateBeam(Vector3 aimPoint, ref bool hasDealtBeamDamage)
     {
         if (fireMuzzle == null || fireBeamLine == null) return;
 
         Vector3 origin = fireMuzzle.position;
         Vector3 toAim = aimPoint - origin;
-        Vector3 direction = toAim.normalized; 
+        Vector3 direction = toAim.normalized;
 
-        // Mantenemos el cálculo del alcance estático hacia ese punto fijo
         float range = Mathf.Clamp(toAim.magnitude + 2f, BeamRange, Mathf.Max(BeamRange, fireBeamMaxRange));
         Vector3 endPoint = origin + direction * range;
 
         if (debugBeam)
         {
-            Debug.DrawLine(origin, aimPoint, Color.green);       // Línea estática hacia donde disparó
+            Debug.DrawLine(origin, aimPoint, Color.green);
         }
 
         if (Physics.Raycast(origin, direction, out RaycastHit hit, range, hitMask, QueryTriggerInteraction.Ignore))
         {
             endPoint = hit.point;
 
-            if (hit.collider.CompareTag("Player"))
+            if (!hasDealtBeamDamage && (hit.collider.CompareTag("Player") || hit.collider.transform.root.CompareTag("Player")))
             {
-                OnBeamHitPlayer(hit);
+                OnBeamHitPlayer(hit, ref hasDealtBeamDamage);
             }
         }
 
@@ -357,9 +412,18 @@ public class Pihuchen : MonoBehaviour, IDamageable
         fireBeamLine.SetPosition(1, endPoint);
     }
 
-    private void OnBeamHitPlayer(RaycastHit hit)
+    private void OnBeamHitPlayer(RaycastHit hit, ref bool hasDealtBeamDamage)
     {
-        Debug.Log("[Pihuchen] ¡El rayo de fuego está dañando al jugador!");
+        bool isPlayerHit = hit.collider.CompareTag("Player") || hit.collider.transform.root.CompareTag("Player");
+        if (!isPlayerHit || hasDealtBeamDamage) return;
+
+        PlayerStats playerStats = hit.collider.GetComponentInParent<PlayerStats>();
+        if (playerStats != null)
+        {
+            playerStats.TakeDamage(3);
+            hasDealtBeamDamage = true;
+            Debug.Log($"[Pihuchen] ¡El rayo dañó al jugador ({3})! No volverá a dañar hasta el próximo rayo.");
+        }
     }
 
     private void SetBeamActive(bool active)
@@ -408,9 +472,9 @@ public class Pihuchen : MonoBehaviour, IDamageable
     private void GetNewRandomDirection()
     {
         // Genera una dirección aleatoria en el plano XZ
-        Vector2 randomCircle = Random.insideUnitCircle.normalized;
+        Vector2 randomCircle = UnityEngine.Random.insideUnitCircle.normalized;
         randomMoveDirection = new Vector3(randomCircle.x, 0f, randomCircle.y);
-        changeDirectionTimer = Random.Range(3f, 6f); // Cambia de rumbo cada 3 a 6 segundos
+        changeDirectionTimer = UnityEngine.Random.Range(3f, 6f); // Cambia de rumbo cada 3 a 6 segundos
     }
 
    private void FallToGroundAndBeVulnerable()
@@ -489,6 +553,7 @@ public class Pihuchen : MonoBehaviour, IDamageable
     private void Die()
     {
         Debug.Log("[Pihuchen] ¡El jefe ha sido derrotado!");
+        OnDefeated?.Invoke();
         Destroy(gameObject);
     }
 }

@@ -22,7 +22,7 @@ public class Pickup : MonoBehaviour
     [SerializeField] private float collectDelay = 0.4f;           // espera antes de poder recogerse, para que se vea salir
 
     [Header("Visual")]
-    [SerializeField] private float spinSpeed = 90f;               // grados por segundo (0 = no gira :p)
+    [SerializeField] private float spinSpeed = 90f;               // grados por segundo (0 = no gira :p)z
 
     // Para conectar vida, oro y munición más adelante: Pickup.Collected += MiMetodo;
     public static event Action<PickupType, int> Collected;
@@ -33,6 +33,9 @@ public class Pickup : MonoBehaviour
 
     private float spawnTime;
     private bool collected;
+
+    private Rigidbody rb;
+    private bool magnetized;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
@@ -51,6 +54,11 @@ public class Pickup : MonoBehaviour
     private void Start()
     {
         spawnTime = Time.time;
+    }
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody>();
     }
 
     private void Update()
@@ -91,8 +99,20 @@ public class Pickup : MonoBehaviour
         }
 
         // Comprobar magnetismo (directo, atraviesa todo)
+        /*if (sqrDistance <= magnetRadius * magnetRadius)
+        {
+            transform.position = Vector3.MoveTowards(transform.position, target, magnetSpeed * Time.deltaTime);
+        }*/
         if (sqrDistance <= magnetRadius * magnetRadius)
         {
+            if (!magnetized && rb != null)
+            {
+                magnetized = true;
+                rb.linearVelocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+                rb.isKinematic = true;
+            }
+
             transform.position = Vector3.MoveTowards(transform.position, target, magnetSpeed * Time.deltaTime);
         }
     }

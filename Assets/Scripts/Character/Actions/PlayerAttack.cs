@@ -1,44 +1,62 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-
 public class PlayerAttack : MonoBehaviour
 {
     [Header("Ataque")]
     [SerializeField] private float damage = 10f; // Cantidad de daño que el ataque inflige
     [SerializeField] private float cooldown = 0.1f;// Tiempo de enfriamiento entre ataques
-    [SerializeField] private LayerMask hitMask = ~0; // LayerMask para determinar qué capas pueden ser golpeadas por el ataque
+    [SerializeField] private LayerMask hitMask = ~0; // LayerMask para determinar qué capas pueden ser golpeadas
 
     [Header("Zona de golpe")]
-    [SerializeField] private Transform hitbox; // transform que representa la zona del golpe
+    [SerializeField] private Transform hitbox; // Transform que representa la zona del golpe
 
     [Header("Timing (version prototipo pq faltan animaciones dou)")]
-    [SerializeField] private bool useAnimationEvents = false; 
+    [SerializeField] private bool useAnimationEvents = false;
     [SerializeField] private float windupTime = 0.15f; // Tiempo de preparación antes de que el ataque se active
-    [SerializeField] private float activeTime = 0.15f; // Tiempo durante el cual el ataque puede golpear a los enemigos
-    [SerializeField] private float recoveryTime = 0.25f; // Tiempo de recuperación después de que el ataque ha terminado
+    [SerializeField] private float activeTime = 0.15f; // Tiempo durante el cual el ataque puede golpear
+    [SerializeField] private float recoveryTime = 0.25f; // Tiempo de recuperación después del ataque
+
+    [Header("Combo")]
+    [SerializeField] private float comboResetTime = 1.5f; // Tiempo entre golpes para mantener el combo
 
     [Header("Animator")]
-    [SerializeField] private Animator animator; // Referencia al Animator para controlar las animaciones del ataque
-    [SerializeField] private string attackTrigger = "Attack"; // Nombre del trigger en el Animator que inicia la animación de ataque
+    [SerializeField] private Animator animator; // Referencia al Animator
 
-    private enum State { Idle, Windup, Active, Recovery } // Estados del ataque: Idle (inactivo), Windup (preparación), Active (activo), Recovery (recuperación)
-
+    private enum State { Idle, Windup, Active, Recovery }
     private State state = State.Idle;
-    private float StateTimer = 0f; // el timer para pasar de un estado a otro
+    private float StateTimer = 0f;
     private float nextAttackTime = 0f;
-    private int triggerHash;
 
-    private readonly Collider[] buffer = new Collider[16]; // Buffer para almacenar los colliders golpeados
-    private readonly HashSet<IDamageable> alreadyHit = new HashSet<IDamageable>(); // Conjunto para almacenar los enemigos que ya han sido golpeados en este ataque
+    // Variables del Combo
+    private int comboStep = 0;
+    private bool HitConnected = false;
+    private float LastAttackTime = 0;
+
+    private int[] attackHashes;
+
+    private readonly Collider[] buffer = new Collider[16];
+    private readonly HashSet<IDamageable> alreadyHit = new HashSet<IDamageable>();
 
     public bool isAttacking => state != State.Idle;
 
+    private PlayerAudio sfx;
+
+    private PlayerStats stats;
+
     private void Awake()
     {
-        triggerHash = Animator.StringToHash(attackTrigger);
+        sfx = GetComponent<PlayerAudio>();
+        stats = GetComponent<PlayerStats>();
 
-        if(hitbox!=null)
+        // Calculamos los hashes de los 3 triggers del combo
+        attackHashes = new int[] {
+            Animator.StringToHash("Attack1"),
+            Animator.StringToHash("Attack2"),
+            Animator.StringToHash("Attack3")
+        };
+
+        if (hitbox != null)
         {
             hitbox.gameObject.SetActive(false);
         }
@@ -56,6 +74,19 @@ public class PlayerAttack : MonoBehaviour
             DoHitCheck();
         }
 
+        // Si pasa mucho tiempo sin atacar, el combo se reinicia a 0
+        if (Time.time - LastAttackTime > comboResetTime && state == State.Idle)
+        {
+            comboStep = 0;
+        }
+    }
+
+
+    // daño base mas el bonus de las mejoras compradas en la tienda
+    private float GetDamage()
+    {
+        float bonus = stats != null ? stats.ScytheDamageBonus : 0f;
+        return damage + bonus;
     }
 
 
@@ -67,17 +98,26 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
-
-    //funcion que se encarga de iniciar un nuevo ataque 
+    // Función que se encarga de iniciar un nuevo ataque 
     private void StartAttack()
     {
         state = State.Windup;
         StateTimer = 0f;
         alreadyHit.Clear();
 
-        if(animator !=null)
+        HitConnected = false; // Reseteamos el impacto al empezar un nuevo golpe
+        LastAttackTime = Time.time; // Guardamos el tiempo para el reseteo del combo
+
+        if (sfx != null)
         {
-            animator.SetTrigger(triggerHash);
+            sfx.AttackSwing();
+        }
+
+        if (animator != null)
+        {
+            // Limitamos el índice para que no se salga del array (0, 1 o 2)
+            int animationIndex = Mathf.Clamp(comboStep, 0, 2);
+            animator.SetTrigger(attackHashes[animationIndex]);
         }
     }
 
@@ -87,95 +127,98 @@ public class PlayerAttack : MonoBehaviour
 
         switch (state)
         {
-            case State.Windup when StateTimer >= windupTime: // termina la prepracion y empieza el golpe
+            case State.Windup when StateTimer >= windupTime:
                 AttackHitStart();
                 break;
-            case State.Active when StateTimer >= activeTime:// termina el golpe y pasa a la recuperacion
+            case State.Active when StateTimer >= activeTime:
                 AttackHitEnd();
                 break;
-            case State.Recovery when StateTimer >= recoveryTime://termina la recuperacion y vuelve a iddle 
+            case State.Recovery when StateTimer >= recoveryTime:
                 AttackEnd();
                 break;
         }
     }
 
-    //funcion que empioeza la fase de golpe 
+    // Función que empieza la fase de golpe 
     public void AttackHitStart()
     {
         state = State.Active;
         StateTimer = 0f;
-        if (hitbox != null) // activamos el hitbox para golpear 
+        if (hitbox != null)
         {
             hitbox.gameObject.SetActive(true);
         }
     }
 
-
-    //funcion que se llama al terminar la fase del golpe 
+    // Función que se llama al terminar la fase del golpe 
     public void AttackHitEnd()
     {
         state = State.Recovery;
         StateTimer = 0f;
-        if (hitbox != null) // se desactiva la hitbox para que deje de golpear
+        if (hitbox != null)
         {
             hitbox.gameObject.SetActive(false);
         }
     }
 
-
-    //funcion para manejar el cambio de estado para verificar que el ataque termina 
+    // Función para manejar el final del ataque y la lógica del combo
     public void AttackEnd()
     {
         state = State.Idle;
         nextAttackTime = Time.time + cooldown;
+
+        if (HitConnected)
+        {
+            comboStep++; // Avanzamos el combo si el golpe conectó
+            if (comboStep > 3)
+            {
+                comboStep = 0; // Si supera el tercer golpe, vuelve al inicio
+            }
+        }
+        else
+        {
+            comboStep = 0; // Si fallaste el golpe, el combo se reinicia
+        }
     }
 
-
-    //funcion que comprueba si hay enemigos dentro del hitbox y les aplica el daño
+    // Función que comprueba si hay enemigos dentro del hitbox y les aplica el daño
     private void DoHitCheck()
     {
-        if (hitbox == null) {
-            return;
-        }
+        if (hitbox == null) return;
 
-        // el overlap llena el buffer sin generar basura visual
         int count = Physics.OverlapBoxNonAlloc(
             hitbox.position, hitbox.lossyScale * 0.5f, buffer, hitbox.rotation,
             hitMask, QueryTriggerInteraction.Ignore);
 
         for (int i = 0; i < count; i++)
         {
-            //buscamos el IDamageable en el padre por si el collider esta en un hijo
             IDamageable target = buffer[i].GetComponentInParent<IDamageable>();
 
-            // si no es dañable el objetivo o ya lo hemos golpeado lo saltamos 
-            if (target == null || !alreadyHit.Add(target)) 
+            if (target == null || !alreadyHit.Add(target))
             {
-                continue; // un golpe por ataque y objetivo
+                continue;
             }
 
-
-            //calculamos la direccion del golpe desde el jugador 
             Vector3 dir = buffer[i].transform.position - transform.position;
             dir.y = 0f;
 
-            //aplicamos el daño al enemigo 
-            target.TakeDamage(damage, dir.normalized);
+            HitConnected = true; // Registramos que el golpe conectó
+
+            if (sfx != null) sfx.AttackSwing(); // Sonido de impacto en el enemigo
+
+            target.TakeDamage(GetDamage(), dir.normalized);
         }
     }
 
-    // dibuja la hitbox en el editor cuando el objeto está seleccionado (solo para depurar)
+    // Dibuja la hitbox en el editor cuando el objeto está seleccionado (solo para depurar)
     private void OnDrawGizmosSelected()
     {
-        if (hitbox == null) {
+        if (hitbox == null)
+        {
             return;
-        } 
+        }
         Gizmos.color = Color.red;
         Gizmos.matrix = Matrix4x4.TRS(hitbox.position, hitbox.rotation, hitbox.lossyScale);
         Gizmos.DrawWireCube(Vector3.zero, Vector3.one);
     }
-
-
-
-
 }

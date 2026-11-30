@@ -36,6 +36,7 @@ public class Cuatrero : MonoBehaviour
     [SerializeField] private Transform[] patrolPoints;
     private int currentPatrolIndex = 0; // Índice actual del punto de patrulla
     [SerializeField] private float waypointTolerance = 0.5f;
+    private EnemyAudio sfx; //declaramos enemyAudio para poder acceder a ella
 
     private CuatreroState currentState;
     private int currentAmmo;
@@ -47,8 +48,11 @@ public class Cuatrero : MonoBehaviour
     private CharacterController controller; // Referencia al Character Controller
     private TargetLock playerTargetLock;    // Referencia al componente de lock del jugador
 
+    private Transform lastPlayerTransform;
+
     private void Awake()
     {
+        sfx = GetComponent<EnemyAudio>();//buscamos su referencia automaticamente
         controller = GetComponent<CharacterController>();
 
         if (cuatreroData != null)
@@ -78,12 +82,18 @@ public class Cuatrero : MonoBehaviour
 
     private void Start()
     {
+
         if(GameManager.Instance.player)
+        {
             player = GameManager.Instance.player.transform;
+        }
+        SyncPlayerReference();
     }
 
     private void Update()
     {
+        SyncPlayerReference();
+
         if (player == null || cuatreroData == null) return;
 
         attackTimer += Time.deltaTime;
@@ -91,6 +101,20 @@ public class Cuatrero : MonoBehaviour
         DetermineState();
         ExecuteState();
     }
+
+    private void SyncPlayerReference()
+{
+    if (GameManager.Instance != null && GameManager.Instance.player != null)
+    {
+        player = GameManager.Instance.player.transform;
+    }
+
+    if (player != null && (player != lastPlayerTransform || playerTargetLock == null))
+    {
+        lastPlayerTransform = player;
+        playerTargetLock = player.GetComponent<TargetLock>();
+    }
+}
 
     private void DetermineState()
     {
@@ -103,11 +127,13 @@ public class Cuatrero : MonoBehaviour
         if (currentAmmo <= 0 || isReloading)
         {
             currentState = CuatreroState.Reload;
+            Debug.Log("Cuatrero Recargando");
         }
         // 2. Si el jugador NO está a la vista Y tenemos puntos de patrulla -> Patrullar
         else if (!playerInSight && patrolPoints != null && patrolPoints.Length > 0)
         {
             currentState = CuatreroState.Patrol;
+            Debug.Log("Cuatrero patrol");
         }
         else
         {
@@ -120,16 +146,19 @@ public class Cuatrero : MonoBehaviour
             if (playerIsLockedOnSomeoneElse)
             {
                 currentState = CuatreroState.Surround;
+                Debug.Log("Cuatrero Surround");
             }
             // 5. Si el jugador está muy lejos -> Acercarse
             else if (distanceToPlayer > cuatreroData.attackRange)
             {
                 currentState = CuatreroState.Approach;
+                Debug.Log("Cuatrero aproach");
             }
             // 6. De lo contrario, atacar
             else
             {
                 currentState = CuatreroState.Attack;
+                Debug.Log("Cuatrero atack");
             }
         }
     }
@@ -197,19 +226,49 @@ public class Cuatrero : MonoBehaviour
             animator.SetTrigger(triggerHash);
         }
 
+        if (sfx != null)
+        {
+            sfx.PlayAttackRanged();
+        }
+
         Vector3 origin = muzzle.position;
+
         Vector3 direction = muzzle.forward;
+
+        //en caso de que quieras agregar dispersion al disparo para hacerlo mas realista y que el enemigo falle descomenta esto y funca
+        /* 
+        float spreadAmount = 0.05f; //dispersion del disparo
+        direction.x += Random.Range(-spreadAmount, spreadAmount);
+        direction.y += Random.Range(-spreadAmount, spreadAmount);
+        direction.Normalize();
+        */
+
         float range = cuatreroData.attackRange * 1.5f;
         Vector3 endPoint = origin + direction * range;
 
         if (Physics.Raycast(origin, direction, out RaycastHit hit, range, cuatreroData.hitMask, QueryTriggerInteraction.Ignore))
         {
+            // Corta el rayo exactamente donde golpea el primer collider válido
             endPoint = hit.point;
 
-            if (hit.collider.CompareTag("Player") || hit.collider.GetComponentInParent<PlayerShooting>() != null)
+            bool isPlayerHit = hit.collider.CompareTag("Player") || hit.collider.transform.root.CompareTag("Player");
+            if (isPlayerHit)
             {
-                Debug.Log("[Cuatrero] ¡Atacó al jugador con éxito!");
+                PlayerStats playerStats = hit.collider.GetComponentInParent<PlayerStats>();
+                if (playerStats != null)
+                {
+                    playerStats.TakeDamage((int)cuatreroData.damage);
+                    Debug.Log($"[Cuatrero] ¡Atacó al jugador con éxito! Daño: {cuatreroData.damage}");
+                }
             }
+            else
+            {
+                Debug.Log($"[Cuatrero] Rayo bloqueado por '{hit.collider.name}' (Tag: {hit.collider.tag}, Layer: {LayerMask.LayerToName(hit.collider.gameObject.layer)}) en {hit.point}");
+            }
+        }
+        else
+        {
+            Debug.Log("[Cuatrero] El rayo no impactó contra ningún collider dentro del alcance.");
         }
 
         currentAmmo--;

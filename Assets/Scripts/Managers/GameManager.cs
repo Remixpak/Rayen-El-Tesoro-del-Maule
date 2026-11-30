@@ -58,7 +58,15 @@ public class GameManager : MonoBehaviour
     public static int Health => Data.health;
     public static int Ammo => Data.ammo;
 
-    public  WeaponType weapon = Data.WEquiped;
+    // lo actualize para que lea y escriba en gamedata para mantener el estado del arma actual
+    public  WeaponType weapon
+    {
+        get => Data.WEquiped;
+        set => Data.WEquiped = value;
+    }
+
+
+
 
     #region Misiones
     public Misiones MisionesState = Misiones.guadridaCuatreros;
@@ -130,8 +138,6 @@ public class GameManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         currentSceneName = scene.name;
-        
-        // Buscamos al nuevo jugador en la escena actual
         player = GameObject.FindWithTag("Player");
 
         if (player == null)
@@ -154,5 +160,34 @@ public class GameManager : MonoBehaviour
     {
         MisionesState = nuevoEstado;
         OnMisionActualizada?.Invoke(MisionesState);
+    }
+
+    public void Reiniciar()
+    {
+        int targetHealth = 100;
+        int targetAmmo = 6;
+
+        if (player != null && player.TryGetComponent(out PlayerStats stats))
+        {
+            targetHealth = stats.MaxHealth;
+            targetAmmo = stats.MaxAmmo;
+        }
+
+        if (Data != null)
+        {
+            Data.health = targetHealth;
+            Data.ammo = targetAmmo;
+        }
+
+        string name = SceneManager.GetActiveScene().name;
+        SceneManager.LoadScene(name);
+        Time.timeScale = 1f;
+
+    }
+    public void salir()
+    {
+        SceneManager.LoadScene("PrincipalPlaceHolder");
+        Time.timeScale = 1f; 
+
     }
 }
