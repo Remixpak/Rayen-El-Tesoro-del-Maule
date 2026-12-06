@@ -38,27 +38,29 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - MainTex:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 3fd6c18b4e7807a4bbee8e638cb425bf, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - Mask_R_Emission:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 3fd6c18b4e7807a4bbee8e638cb425bf, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - Brightness_Rim: 4.02
-    - Rim_Power: 0.57
-    - ShadowStengthOverRim: 1
-    - Toon_Ramp_Offset: 0.888
-    - Toon_Ramp_Smoothness: 0.119
+    - Brightness_Rim: 3.43
+    - Rim_Power: 2.09
+    - ShadowStengthOverRim: 0.855
+    - Toon_Ramp_Offset: 0.597
+    - Toon_Ramp_Smoothness: 0.15
+    - _DayNightBlend: 1
     - _Glossiness: 0.5
     - _Smoothness: 0.5
     m_Colors:
-    - Toon_Ramp_Tint: {r: 0.37355694, g: 0.08951937, b: 0.4792453, a: 1}
-    - _Color: {r: 0.22591488, g: 1, b: 0.0056602955, a: 1}
-    - _DayColor: {r: 1, g: 1, b: 1, a: 0}
+    - Toon_Ramp_Tint: {r: 0, g: 0, b: 0, a: 1}
+    - _Color: {r: 0.13436095, g: 0.2216415, b: 0.4264151, a: 1}
+    - _DayColor: {r: 0.5564471, g: 0.83076674, b: 0.90188676, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
+    - _NightColor: {r: 0.14057398, g: 0, b: 0.5396226, a: 0}
     - _UVScale: {r: 1, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

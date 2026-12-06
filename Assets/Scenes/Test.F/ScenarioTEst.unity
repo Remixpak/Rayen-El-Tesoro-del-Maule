@@ -498,11 +498,20 @@ PrefabInstance:
       propertyPath: m_LightProbeUsage
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 143481256939083113, guid: cc60536641b4f35408dc38645c46e2fd, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: cc60536641b4f35408dc38645c46e2fd, type: 3}
       propertyPath: m_Name
       value: CompletedScenario
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 4860884733252827142, guid: cc60536641b4f35408dc38645c46e2fd, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: -8474878589080243706, guid: cc60536641b4f35408dc38645c46e2fd, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -562,6 +571,58 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6452733177632159133, guid: 4a8cc9d2ec25c594a8a16ffd12ada682, type: 3}
+      propertyPath: transitionWindow
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6452733177632159133, guid: 4a8cc9d2ec25c594a8a16ffd12ada682, type: 3}
+      propertyPath: targetMaterials.Array.size
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 6452733177632159133, guid: 4a8cc9d2ec25c594a8a16ffd12ada682, type: 3}
+      propertyPath: 'targetMaterials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 62705b545f0ed394c867ad09af3bcb61, type: 2}
+    - target: {fileID: 6452733177632159133, guid: 4a8cc9d2ec25c594a8a16ffd12ada682, type: 3}
+      propertyPath: 'targetMaterials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2f2d45e817c6a9148b97924162a9d5e4, type: 2}
+    - target: {fileID: 6452733177632159133, guid: 4a8cc9d2ec25c594a8a16ffd12ada682, type: 3}
+      propertyPath: 'targetMaterials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 866e2d6d2e654b44da3542df0aa84cc6, type: 2}
+    - target: {fileID: 6452733177632159133, guid: 4a8cc9d2ec25c594a8a16ffd12ada682, type: 3}
+      propertyPath: 'targetMaterials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e0884ba9d121eae4c890327c3fa6e889, type: 2}
+    - target: {fileID: 6452733177632159133, guid: 4a8cc9d2ec25c594a8a16ffd12ada682, type: 3}
+      propertyPath: 'targetMaterials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 895cc170823ff9a49b94f45b6b487a09, type: 2}
+    - target: {fileID: 6452733177632159133, guid: 4a8cc9d2ec25c594a8a16ffd12ada682, type: 3}
+      propertyPath: 'targetMaterials.Array.data[5]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6761c5a8d0e39894b8acb700f0dac9d5, type: 2}
+    - target: {fileID: 6452733177632159133, guid: 4a8cc9d2ec25c594a8a16ffd12ada682, type: 3}
+      propertyPath: 'targetMaterials.Array.data[6]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6761c5a8d0e39894b8acb700f0dac9d5, type: 2}
+    - target: {fileID: 6452733177632159133, guid: 4a8cc9d2ec25c594a8a16ffd12ada682, type: 3}
+      propertyPath: 'targetMaterials.Array.data[7]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 541102873e6f82c44aa06319274178ff, type: 2}
+    - target: {fileID: 6452733177632159133, guid: 4a8cc9d2ec25c594a8a16ffd12ada682, type: 3}
+      propertyPath: 'targetMaterials.Array.data[8]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5b7cbbc036996414e9d966b526eb79db, type: 2}
+    - target: {fileID: 6452733177632159133, guid: 4a8cc9d2ec25c594a8a16ffd12ada682, type: 3}
+      propertyPath: 'targetMaterials.Array.data[9]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e7905e174257fa64aadc04df22f7e4fc, type: 2}
+    - target: {fileID: 6452733177632159133, guid: 4a8cc9d2ec25c594a8a16ffd12ada682, type: 3}
+      propertyPath: 'targetMaterials.Array.data[10]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5b7cbbc036996414e9d966b526eb79db, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

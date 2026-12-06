@@ -119,11 +119,11 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - Brightness_Rim: 2.44
-    - Rim_Power: 0.9
-    - ShadowStengthOverRim: 0.794
-    - Toon_Ramp_Offset: 0.423
-    - Toon_Ramp_Smoothness: 0.035
+    - Brightness_Rim: 2.85
+    - Rim_Power: 0.99
+    - ShadowStengthOverRim: 0.604
+    - Toon_Ramp_Offset: 0.452
+    - Toon_Ramp_Smoothness: 0.233
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 0
     - _AlphaToMask: 0
@@ -134,7 +134,7 @@ Material:
     - _ClearCoatSmoothness: 0
     - _Cull: 2
     - _Cutoff: 0.5
-    - _DayNightBlend: 0
+    - _DayNightBlend: 1
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
@@ -168,7 +168,7 @@ Material:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _DayColor: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _NightColor: {r: 0.09019608, g: 0, b: 0.15294118, a: 1}
+    - _NightColor: {r: 0.2853938, g: 0.04241356, b: 0.97735846, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _ToonRampTining: {r: 0, g: 0, b: 0, a: 0}
     - _UVScale: {r: 7, g: 7, b: 0, a: 0}

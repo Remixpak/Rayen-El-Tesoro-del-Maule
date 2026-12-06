@@ -69,16 +69,16 @@ Material:
     - Toon_Ramp_Offset: 0
     - Toon_Ramp_Smoothness: 0
     - _Cutoff: 0.5
-    - _DayNightBlend: 0
+    - _DayNightBlend: 1
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ToonRampOffset: 0.97
     - _ToonRampSmoothness: 0.23
     m_Colors:
-    - Toon_Ramp_Tint: {r: 1, g: 1, b: 1, a: 1}
+    - Toon_Ramp_Tint: {r: 0, g: 0, b: 0, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _DayColor: {r: 1, g: 1, b: 1, a: 0}
-    - _NightColor: {r: 0.08902704, g: 0, b: 0.15471691, a: 0}
+    - _NightColor: {r: 0.28627452, g: 0.043137256, b: 0.9764706, a: 0}
     - _ToonRampTining: {r: 0.6301887, g: 0.15100746, b: 0.15100746, a: 0}
     - _UVScale: {r: 1, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []
