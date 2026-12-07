@@ -4,22 +4,37 @@ using UnityEngine.UI;
 
 public class ClockUI : MonoBehaviour
 {
-    [Header("Referencias Visuales")]
-    [SerializeField] private Image circleFill; // El círculo que se vacía
-    [SerializeField] private Image iconImage;  // El sol o la luna
+    [Header("Pivotes (objetos vacíos en el centro del reloj)")]
+    [SerializeField] private RectTransform mainPivot;
+    [SerializeField] private RectTransform smallPivot1;
+    [SerializeField] private RectTransform smallPivot2;
 
-    [Header("Sprites del Icono")]
-    [SerializeField] private Sprite dayIcon;   // Sprite del sol
-    [SerializeField] private Sprite nightIcon; // Sprite de la luna
+    [Header("Grados que recorre cada manecilla en UNA fase (positivo = horario)")]
+    [SerializeField] private float mainDegrees = 360f;
+    [SerializeField] private float smallDegrees1 = 180f;
+    [SerializeField] private float smallDegrees2 = -90f;
 
-    [Header("Colores del Círculo")]
-    [SerializeField] private Color dayColor = Color.yellow;
-    [SerializeField] private Color nightColor = new Color(0.2f, 0.2f, 0.5f); // Azul oscuro
+    [Header("Suavizado al cambiar de fase")]
+    [Tooltip("Segundos que tarda la manecilla en volver a su posición inicial al cambiar de fase.")]
+    [SerializeField, Min(0f)] private float resetDuration = 0.75f;
+
+    [Header("Referencias Visuales - Iconos")]
+    [SerializeField] private Image dayIconImage;
+    [SerializeField] private Image nightIconImage;
 
     [Header("Visibilidad por Escena")]
-    [SerializeField] private string[] hiddenInScenes; // Nombres exactos de escenas sin ícono
+    [SerializeField] private string[] hiddenInScenes;
 
-    private bool iconHiddenInCurrentScene; // indica si el icono esta oculto en la escena actual 
+    private static readonly Color Dim = new Color(1f, 1f, 1f, 0.3f);
+    private bool iconHiddenInCurrentScene;
+
+    // Estado del suavizado
+    private readonly float[] shownAngles = new float[3]; // último ángulo mostrado
+    private readonly float[] startAngles = new float[3]; // ángulo al momento del cambio de fase
+    private bool initialized;
+    private bool lastIsDay;
+    private float resetTimer;
+    private bool resetting;
 
     private void OnEnable()
     {
@@ -31,15 +46,15 @@ public class ClockUI : MonoBehaviour
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
+
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         EvaluateIconVisibility(scene.name);
     }
-    //metodo para actualizar el reloj segun la esceana filtrada para no mostrar el icono
+
     private void EvaluateIconVisibility(string sceneName)
     {
         iconHiddenInCurrentScene = false;
-
         if (hiddenInScenes != null)
         {
             for (int i = 0; i < hiddenInScenes.Length; i++)
@@ -52,36 +67,69 @@ public class ClockUI : MonoBehaviour
             }
         }
 
-        if (iconImage != null)
-        {
-            iconImage.gameObject.SetActive(!iconHiddenInCurrentScene);
-        }
+        if (dayIconImage != null) dayIconImage.gameObject.SetActive(!iconHiddenInCurrentScene);
+        if (nightIconImage != null) nightIconImage.gameObject.SetActive(!iconHiddenInCurrentScene);
     }
 
     private void Update()
     {
-        if (DayNightController.Instance == null) return;
-
         DayNightController controller = DayNightController.Instance;
+        if (controller == null) return;
 
-        if (circleFill != null)
+        float progress = controller.TimeProgress; // 0 a 1 dentro de la fase actual
+        bool isDay = controller.IsDayTime;
+
+        // Detectar cambio de fase para iniciar el rebobinado suave
+        if (!initialized)
         {
-            circleFill.fillAmount = 1f - controller.TimeProgress;
+            lastIsDay = isDay;
+            initialized = true;
+        }
+        else if (isDay != lastIsDay)
+        {
+            lastIsDay = isDay;
+            for (int i = 0; i < shownAngles.Length; i++) startAngles[i] = shownAngles[i];
+            resetTimer = 0f;
+            resetting = resetDuration > 0f;
         }
 
-        if (iconImage != null && !iconHiddenInCurrentScene)
+        // Factor de mezcla entre "donde estaba" y "donde debe estar ahora"
+        float k = 1f;
+        if (resetting)
         {
-            if (!iconImage.gameObject.activeSelf)
-            {
-                iconImage.gameObject.SetActive(true);
-            }
-
-            iconImage.sprite = controller.IsDayTime ? dayIcon : nightIcon;
+            resetTimer += Time.deltaTime;
+            float t = Mathf.Clamp01(resetTimer / resetDuration);
+            k = Mathf.SmoothStep(0f, 1f, t);
+            if (t >= 1f) resetting = false;
         }
 
-        if (circleFill != null)
+        UpdateHand(0, mainPivot, progress * mainDegrees, k);
+        UpdateHand(1, smallPivot1, progress * smallDegrees1, k);
+        UpdateHand(2, smallPivot2, progress * smallDegrees2, k);
+
+        if (!iconHiddenInCurrentScene)
         {
-            circleFill.color = controller.IsDayTime ? dayColor : nightColor;
+            if (dayIconImage != null) dayIconImage.color = isDay ? Color.white : Dim;
+            if (nightIconImage != null) nightIconImage.color = isDay ? Dim : Color.white;
         }
+    }
+
+    private void UpdateHand(int index, RectTransform pivot, float targetAngle, float k)
+    {
+        float angle = targetAngle;
+
+        if (resetting)
+        {
+            // Camino más corto entre el ángulo previo y el objetivo actual.
+            // Si la manecilla terminó en una vuelta completa (360°) no rebobina.
+            float delta = Mathf.DeltaAngle(startAngles[index], targetAngle);
+            angle = startAngles[index] + delta * k;
+        }
+
+        shownAngles[index] = angle;
+
+        if (pivot == null) return;
+        // Unity rota antihorario con Z positivo, por eso el signo negativo
+        pivot.localRotation = Quaternion.Euler(0f, 0f, -angle);
     }
 }
