@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System;
 using UnityEngine;
 
@@ -8,6 +9,8 @@ public class NpcDialog : MonoBehaviour
     private DialogManager dialogManager;
 
     public event Action OnDialogFinished;
+
+    public event Action OnDialogStarted; // nuevo evento que podemos usar para poder asignar animaciones al inicio de una conversa o mas
 
     public ConversationTemplate Conversation => conversation;
 
@@ -26,13 +29,20 @@ public class NpcDialog : MonoBehaviour
             dialogManager.ConversationEnded -= HandleConversationEnded;
     }
 
-    private void HandleConversationEnded()
-{
-    Debug.Log($"[NpcDialog] {name} comparando: Current={(dialogManager.CurrentConversation != null ? dialogManager.CurrentConversation.name : "NULL")} vs Mia={(conversation != null ? conversation.name : "NULL")}");
-
-    if (dialogManager.CurrentConversation == conversation)
+    public void StartDialog()
     {
-        OnDialogFinished?.Invoke();
+        OnDialogStarted?.Invoke();
     }
+
+
+
+    private void HandleConversationEnded()
+    {
+        Debug.Log($"[NpcDialog] {name} comparando: Current={(dialogManager.CurrentConversation != null ? dialogManager.CurrentConversation.name : "NULL")} vs Mia={(conversation != null ? conversation.name : "NULL")}");
+
+        if (dialogManager.CurrentConversation == conversation)
+        {
+            OnDialogFinished?.Invoke();
+        }
 }
 }
