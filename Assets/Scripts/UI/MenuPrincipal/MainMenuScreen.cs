@@ -33,7 +33,7 @@ public class MainMenuScreen : MenuScreen
         continueButton.onClick.AddListener(Continue);
         quitButton.onClick.AddListener(ShowQuitConfirm);
 
-        SelectButton(continueButton);
+        SelectButton(playButton);
 
         if (confirmPanel == null || confirmYes == null || confirmNo == null || noGamePanel == null || noGameAcceptButton == null)
         {
@@ -48,7 +48,7 @@ public class MainMenuScreen : MenuScreen
 
     private void Start()
     {
-        SelectButton(continueButton); // por si el EventSystem aún no existía durante Awake
+        SelectButton(playButton); // por si el EventSystem aún no existía durante Awake
     }
 
     public override void OnShown()
@@ -79,7 +79,7 @@ public class MainMenuScreen : MenuScreen
             return noGameAcceptButton.gameObject;
         }
 
-        return continueButton.gameObject;
+        return playButton.gameObject;
     }
 
     // Esc / B / clic derecho cierran el panel abierto. Sin panel abierto no hacen nada (es la pantalla raíz)

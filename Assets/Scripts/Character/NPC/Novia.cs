@@ -8,8 +8,15 @@ public class Novia : MonoBehaviour
     [SerializeField] private ConversationTemplate conversationMisionPihuchen;
     [SerializeField] private ConversationTemplate conversationBosqueAccesoATemplo;
 
+    [Header("Animator")]
+    [SerializeField] private Animator animator;
+    private int isTalkingHash;
+    private int hasGreetedHash;
+
     private NpcDialog npcDialog;
     private ConversationTemplate currentConversation;
+
+    private bool hasGreetedPlayer = false;
 
     public static event Action<ConversationTemplate> OnHabladoConNovia;
 
@@ -23,16 +30,27 @@ public class Novia : MonoBehaviour
         }
     }
 
+    private void Awake()
+    {
+        if (animator == null) animator = GetComponent<Animator>();
+        isTalkingHash = Animator.StringToHash("IsTalking");
+        hasGreetedHash = Animator.StringToHash("HasGreeted");
+    }
+
     private void OnEnable()
     {
         DialogComponent.OnDialogFinished += HandleDialogFinished;
+        DialogComponent.OnDialogStarted += HandleDialogStarted;
         UpdateConversation();
     }
 
     private void OnDisable()
     {
         if (npcDialog != null)
+        {
             npcDialog.OnDialogFinished -= HandleDialogFinished;
+            npcDialog.OnDialogStarted -= HandleDialogStarted;
+        }
     }
 
     public void UpdateConversation()
@@ -58,9 +76,30 @@ public class Novia : MonoBehaviour
         DialogComponent.conversation = currentConversation;
     }
 
+    private void HandleDialogStarted()
+    {
+        if (animator == null) return;
+
+        if (!hasGreetedPlayer)
+        {
+            // Primera vez: Le decimos que no ha saludado y marcamos que ya lo hizo
+            animator.SetBool(hasGreetedHash, false);
+            hasGreetedPlayer = true;
+        }
+        else
+        {
+            // Si ya habló antes, va directo al Talk
+            animator.SetBool(hasGreetedHash, true);
+        }
+
+        animator.SetBool(isTalkingHash, true);
+    }
+
     private void HandleDialogFinished()
     {
         OnHabladoConNovia?.Invoke(currentConversation);
         UpdateConversation();
+
+        if (animator != null) animator.SetBool(isTalkingHash, false);
     }
 }

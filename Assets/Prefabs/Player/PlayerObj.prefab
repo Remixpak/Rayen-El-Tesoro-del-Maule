@@ -1913,6 +1913,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
   npcTag: NPC
   chestTag: Chest
+  shopTag: Shop
   interactRange: 2.5
   interactMask:
     serializedVersion: 2
@@ -1941,6 +1942,8 @@ MonoBehaviour:
   scytheUpgradeAmount: 25
   collectPickups: 1
   deathScreen: {fileID: 0}
+  animator: {fileID: 0}
+  DeathAnimationDuration: 2.5
 --- !u!114 &3649526715996950173
 MonoBehaviour:
   m_ObjectHideFlags: 0

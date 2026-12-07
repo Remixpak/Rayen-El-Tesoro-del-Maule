@@ -145,3 +145,5 @@ MonoBehaviour:
   directionalLight: {fileID: 8498339777776915125}
   usarRotacionInicialDelEditor: 1
   rotacionPersonalizadaBase: {x: 50, y: -30, z: 0}
+  targetMaterials: []
+  transitionWindow: 0.1

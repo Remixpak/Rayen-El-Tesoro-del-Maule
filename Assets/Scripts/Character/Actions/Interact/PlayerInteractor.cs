@@ -172,6 +172,7 @@ public class PlayerInteractor : MonoBehaviour
         NpcDialog dialog = npc.GetComponentInParent<NpcDialog>();
 
         if (dialog == null || dialogManager == null) return;
+        dialog.StartDialog(); // activamos el evento al hablar
 
         dialogManager.getConversation(dialog.Conversation);
     }
