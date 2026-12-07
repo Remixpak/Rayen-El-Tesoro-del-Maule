@@ -413,7 +413,7 @@ public class PlayerStats : MonoBehaviour
     [ContextMenu("Probar: recibir 20 de daño")]
     private void TestDamage()
     {
-        TakeDamage(10);
+        TakeDamage(1000);
     }
 
     [ContextMenu("Probar: curar 20")]
