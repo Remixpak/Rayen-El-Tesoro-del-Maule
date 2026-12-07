@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 3392ee34376ac3c42a5d9327454cafb2
+guid: 702c378ebcd53d1418b603946fe6f9bc
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
@@ -8,17 +8,17 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: M_Char
-    second: {fileID: 2100000, guid: 7f835889d4487de4097bee668c8cdd64, type: 2}
+    second: {fileID: 2100000, guid: 81faa1357b952784c83892ca9805f9d3, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: M_Face
-    second: {fileID: 2100000, guid: 8d0d5e5ce924ae146ade9bea7588a736, type: 2}
+    second: {fileID: 2100000, guid: b1f015bccf658be49b1c719c652c9138, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: M_Lineart
-    second: {fileID: 2100000, guid: 7be1eb7c925f6ac4689e361a2493be4d, type: 2}
+    second: {fileID: 2100000, guid: 733918365e31c2047bc4cabc6e702f35, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

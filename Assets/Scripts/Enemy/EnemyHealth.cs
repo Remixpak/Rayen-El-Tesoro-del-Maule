@@ -5,6 +5,9 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 {
     [Header("Configuración")]
     [SerializeField] private EnemyData enemyData;
+    [SerializeField] private Animator animator;
+    [Header("Muerte")]
+    [SerializeField] private float deathAnimationDuration = 2f;
     private EnemyAudio sfx; // declaramos sfx para poder llamar al enemyaudio
 
     private float currentHealth;
@@ -14,6 +17,8 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     private Renderer rend;
     private bool isDead = false;
     private DropTable dropTable;
+    private int hurtHash;
+    private int deathHash;
 
     // Propiedad pública por si otros scripts necesitan consultar los datos
     public EnemyData Data => enemyData; 
@@ -23,6 +28,14 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         sfx = GetComponent<EnemyAudio>();//buscamos su referencia automaticamente 
 
         dropTable = GetComponent<DropTable>();
+
+        if(animator == null)
+        {
+            animator = GetComponent<Animator>();
+        }
+
+        hurtHash = Animator.StringToHash("Hurt");
+        deathHash = Animator.StringToHash("Death");
 
         if (enemyData == null)
         {
@@ -72,6 +85,12 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         else
         {
             sfx.PlayHurt();
+
+
+            if(animator != null)
+            {
+                animator.SetTrigger(hurtHash);
+            }
         }
     }
 
@@ -87,13 +106,42 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     {
         isDead = true;
 
+        // 1. Reproducimos la animación de muerte
+        if (animator != null)
+        {
+            animator.SetTrigger(deathHash);
+        }
+
+        // 2. Desactivamos la IA para que deje de disparar y moverse
+        Cuatrero ia = GetComponent<Cuatrero>();
+        if (ia != null)
+        {
+            ia.enabled = false;
+        }
+
+        // 3. Desactivamos el CharacterController para que no estorbe
+        CharacterController cc = GetComponent<CharacterController>();
+        if (cc != null)
+        {
+            cc.enabled = false;
+        }
+
+        // 4. Soltamos el loot
         if (dropTable != null)
         {
             dropTable.Drop(transform.position);
         }
 
-        Destroy(gameObject);
+        // 5. En lugar de destruirlo de golpe, esperamos a que termine la animación
+        StartCoroutine(DeathRoutine());
     }
 
-    
+    private IEnumerator DeathRoutine()
+    {
+        // Esperamos el tiempo configurado (ej. 2 segundos)
+        yield return new WaitForSeconds(deathAnimationDuration);
+
+        // Ahora sí, lo destruimos
+        Destroy(gameObject);
+    }
 }

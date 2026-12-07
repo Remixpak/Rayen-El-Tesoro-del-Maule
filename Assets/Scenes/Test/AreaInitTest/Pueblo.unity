@@ -5771,6 +5771,10 @@ PrefabInstance:
       propertyPath: gameOverScreen
       value: 
       objectReference: {fileID: 239824096}
+    - target: {fileID: 4198810244797799076, guid: a21918bb3a85b2b47b3a012ac1fa0b0d, type: 3}
+      propertyPath: DeathAnimationDuration
+      value: 2.5
+      objectReference: {fileID: 0}
     - target: {fileID: 8294338385885187012, guid: a21918bb3a85b2b47b3a012ac1fa0b0d, type: 3}
       propertyPath: m_Name
       value: PlayerObj
@@ -9488,7 +9492,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   nextSpawnPointID: 
   player: {fileID: 0}
-  weapon: 0
   MisionesState: 0
   cria1Destruida: 0
   cria2Destruida: 0
