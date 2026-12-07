@@ -2743,8 +2743,8 @@
     "m_ObjectId": "4aa6576c4c65465d86147d20f81bfc90",
     "m_Title": "ToonLighting",
     "m_Position": {
-        "x": -2699.20068359375,
-        "y": -480.800048828125
+        "x": -2699.0,
+        "y": -479.0
     }
 }
 
@@ -3594,8 +3594,8 @@
     "m_ObjectId": "6d2776bd933549ee8c1c321fc41840f6",
     "m_Title": "Mask",
     "m_Position": {
-        "x": 147.19943237304688,
-        "y": -952.0001831054688
+        "x": 148.0,
+        "y": -950.0
     }
 }
 
@@ -4519,8 +4519,8 @@
     "m_ObjectId": "9289c7fbccec46adb299de89becd3136",
     "m_Title": "Texture",
     "m_Position": {
-        "x": -1548.0006103515625,
-        "y": -1556.80029296875
+        "x": -1547.0,
+        "y": -1555.0
     }
 }
 
@@ -5987,7 +5987,7 @@
     "m_ZTestMode": 4,
     "m_ZWriteControl": 0,
     "m_AlphaMode": 0,
-    "m_RenderFace": 0,
+    "m_RenderFace": 2,
     "m_AlphaClip": true,
     "m_CastShadows": true,
     "m_ReceiveShadows": true,
@@ -6614,8 +6614,8 @@
     "m_ObjectId": "ea79bb2fb03845db8aeb1b2c7547ddde",
     "m_Title": "RimLight",
     "m_Position": {
-        "x": -1717.6005859375,
-        "y": -1011.2000122070313
+        "x": -1717.0,
+        "y": -1009.0
     }
 }
 
