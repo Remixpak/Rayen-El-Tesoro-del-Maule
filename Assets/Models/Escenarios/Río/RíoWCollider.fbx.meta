@@ -3,7 +3,62 @@ guid: 5f355b8ee9aec5443a751c36cd3a279d
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MLineart
+    second: {fileID: 2100000, guid: bf853a24cab72a946914ae84fbeb0813, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MPlanoRio
+    second: {fileID: 2100000, guid: 03296ca104b7f144c9393ff6a3a511c3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MPuente
+    second: {fileID: 2100000, guid: 43115dfdd43695740833af3be798ea5c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MRiverBackground
+    second: {fileID: 2100000, guid: 74aaf7da06e9a9a4789c5653c2690be9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_LeafsTree
+    second: {fileID: 2100000, guid: e64b90244bf02be44957bc9d611226fd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Wood
+    second: {fileID: 2100000, guid: d1ae30bbf67b84a45ba9bfad4a153fa2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.001
+    second: {fileID: 2100000, guid: 35195b4bdd72fc34aacfa30b9a89c028, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.002
+    second: {fileID: 2100000, guid: 828661ac4960284409c06a29df41328e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.003
+    second: {fileID: 2100000, guid: 50a19dcb2a33dcd40aa0b579623cb55e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RiverBack
+    second: {fileID: 2100000, guid: e5a6b9dc7a036d84f956d192c630acf5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Ski
+    second: {fileID: 2100000, guid: 2f2d45e817c6a9148b97924162a9d5e4, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
