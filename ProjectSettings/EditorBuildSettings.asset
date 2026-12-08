@@ -21,7 +21,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Test/AreaInitTest/Pueblo.unity
     guid: afb38a04ef38cda4caf112c59654827a
   - enabled: 1
-    path: Assets/Scenes/Test/AreaInitTest/Rio.unity
+    path: Assets/Scenes/Test/AreaInitTest/RioTest.unity
     guid: 94c0849975f1d224c8a2a9438ab732a5
   - enabled: 1
     path: Assets/Scenes/Test/AreaInitTest/BosqueProfundo.unity
@@ -32,6 +32,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Cauquenes.unity
     guid: df35b2138c1015e4d9ba6fb01d8b713c
+  - enabled: 1
+    path: Assets/Scenes/RioF.unity
+    guid: acbf1b76b1b06f34889bd7f75a65b0c1
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

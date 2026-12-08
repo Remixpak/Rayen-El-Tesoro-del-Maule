@@ -2538,16 +2538,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Town1Manager
   mapExits:
-  - exitName: Rio
-    triggerObject: {fileID: 293866686}
-    sceneToLoad: Rio
-    spawnIDToTrigger: FromTown
-    spawnPoint: {fileID: 0}
-  - exitName: FromRio
-    triggerObject: {fileID: 293866686}
-    sceneToLoad: Rio
-    spawnIDToTrigger: DeRioAPueblo
-    spawnPoint: {fileID: 551997109}
   - exitName: ToBar
     triggerObject: {fileID: 817130027}
     sceneToLoad: Bar
@@ -2558,8 +2548,19 @@ MonoBehaviour:
     sceneToLoad: 
     spawnIDToTrigger: BarAPueblo
     spawnPoint: {fileID: 1880371890}
+  - exitName: Rio
+    triggerObject: {fileID: 293866686}
+    sceneToLoad: RioF
+    spawnIDToTrigger: FromTown
+    spawnPoint: {fileID: 0}
+  - exitName: FromRio
+    triggerObject: {fileID: 293866686}
+    sceneToLoad: RioF
+    spawnIDToTrigger: DeRioAPueblo
+    spawnPoint: {fileID: 551997109}
   defaultSpawnPoint: {fileID: 633001647}
   criaPihuchen: {fileID: 5339879818757091279}
+  BgMusic: {fileID: 8300000, guid: 0270cd0384b495d4082d046dfa27fc97, type: 3}
 --- !u!1 &293866686
 GameObject:
   m_ObjectHideFlags: 0

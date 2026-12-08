@@ -3,6 +3,8 @@ using UnityEngine;
 public class RiverManager : LevelManager
 {
     [SerializeField] private GameObject novia;
+    [SerializeField] private AudioClip BgMusicDay;
+    [SerializeField] private AudioClip BgMusicNight;
     private bool NoviaisActive;
     
     private void Update()
@@ -13,12 +15,32 @@ public class RiverManager : LevelManager
             Debug.Log("De noche activando a la novia");
             novia.SetActive(true);
             NoviaisActive = true;
+            music();
         }
         if(NoviaisActive && GameManager.Instance.currentTimeOfDay == TimeofDay.Day)
         {
             Debug.Log("De dia desactivando a la novia");
             novia.SetActive(false);
             NoviaisActive = false;
+            music();
+        }
+    }
+
+    protected override void Start()
+    {
+        base.Start();
+        music();
+    }
+
+    void music()
+    {
+        if( GameManager.Instance.currentTimeOfDay == TimeofDay.Night)
+        {
+            AudioManager.PlayMusic(BgMusicNight);
+        }
+        else
+        {
+            AudioManager.PlayMusic(BgMusicDay);
         }
     }
 
