@@ -69,7 +69,7 @@ Material:
     - Toon_Ramp_Offset: 0
     - Toon_Ramp_Smoothness: 0
     - _Cutoff: 0.5
-    - _DayNightBlend: 1
+    - _DayNightBlend: 0.7401222
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ToonRampOffset: 0.97
