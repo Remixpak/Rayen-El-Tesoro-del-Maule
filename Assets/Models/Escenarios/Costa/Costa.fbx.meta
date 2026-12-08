@@ -3,7 +3,52 @@ guid: 789b7489a89a5a047a69111e553109c0
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MPlanoPlaya
+    second: {fileID: 2100000, guid: d41705295ef1a8145949940ee91d9c15, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MPlayaBack
+    second: {fileID: 2100000, guid: fb01c4435bbe782429778b8d5031efda, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MPlayaBackgroundLimits
+    second: {fileID: 2100000, guid: 396f43d4035a0db469753db111a469c7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MRocas
+    second: {fileID: 2100000, guid: 85047adce7fca9c419dbcd31c74e3fbf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MSky
+    second: {fileID: 2100000, guid: 2f2d45e817c6a9148b97924162a9d5e4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Hpjas arbol 2
+    second: {fileID: 2100000, guid: 813de9a06c1710b44bd2d989d4dbefaf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_WoodType2
+    second: {fileID: 2100000, guid: 65b1ebe2f7c2b34478e6eb2ba6d18482, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.001
+    second: {fileID: 2100000, guid: 35195b4bdd72fc34aacfa30b9a89c028, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.002
+    second: {fileID: 2100000, guid: 45e0d281668d6994ba8065d2aaaccda3, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
