@@ -1,9 +1,74 @@
 fileFormatVersion: 2
-guid: 015cbfe9612cd424c94f3de41dfbff44
+guid: 8ea2a0372c523764cb1485fef18175e8
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MFloor
+    second: {fileID: 2100000, guid: 1013a7b85d3d8cd4dabf53da1005fc90, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MLineart
+    second: {fileID: 2100000, guid: bf853a24cab72a946914ae84fbeb0813, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MPlanoRuinas
+    second: {fileID: 2100000, guid: 1b28eb7046a0ec546a07d1f2bedad131, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MRuinasLimit
+    second: {fileID: 2100000, guid: 1013a7b85d3d8cd4dabf53da1005fc90, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MSky
+    second: {fileID: 2100000, guid: 2f2d45e817c6a9148b97924162a9d5e4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MWall
+    second: {fileID: 2100000, guid: 39e69cf9e594ab24eb0d46290b58a659, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Hpjas arbol 2
+    second: {fileID: 2100000, guid: 813de9a06c1710b44bd2d989d4dbefaf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_LeafsTree
+    second: {fileID: 2100000, guid: e64b90244bf02be44957bc9d611226fd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_RuinasEffect
+    second: {fileID: 2100000, guid: 7fea51a0c3b365a44b5f8abafa4bcd7e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Wood
+    second: {fileID: 2100000, guid: d1ae30bbf67b84a45ba9bfad4a153fa2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_WoodType2
+    second: {fileID: 2100000, guid: 65b1ebe2f7c2b34478e6eb2ba6d18482, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.001
+    second: {fileID: 2100000, guid: 35195b4bdd72fc34aacfa30b9a89c028, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RuinasBackground
+    second: {fileID: 2100000, guid: 6d6177d6fab5ae4468cd74bc9c85519b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
