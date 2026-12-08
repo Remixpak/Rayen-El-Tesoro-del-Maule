@@ -270,19 +270,19 @@ MonoBehaviour:
   messageText: {fileID: 3539678846020023409}
   options:
   - type: 0
-    title: 
+    title: Aumentar vida
     price: 10
-    maxPurchases: 0
+    maxPurchases: 1
     button: {fileID: 4125119098119339724}
     label: {fileID: 713737273189627931}
   - type: 1
-    title: 
+    title: Aumentar municion
     price: 10
     maxPurchases: 1
     button: {fileID: 5325696779134324935}
     label: {fileID: 2279506110730469163}
   - type: 2
-    title: 
+    title: "Aumentar da\xF1o de hoz"
     price: 10
     maxPurchases: 1
     button: {fileID: 483070336887439500}
@@ -465,8 +465,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 377.53027, y: 27.279495}
-  m_SizeDelta: {x: 461.4, y: 211.5439}
+  m_AnchoredPosition: {x: 348, y: 27.279495}
+  m_SizeDelta: {x: 270.763, y: 211.544}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &674148583888067128
 CanvasRenderer:
@@ -1303,7 +1303,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -670.47064, y: 23.9351}
+  m_AnchoredPosition: {x: -610, y: 23.9351}
   m_SizeDelta: {x: -1634.362, y: 70.0878}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &3197730767310018646
@@ -3772,7 +3772,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -1440.1228, y: -159.07385}
+  m_AnchoredPosition: {x: -1310, y: -159.07385}
   m_SizeDelta: {x: 1292.6692, y: 284.5277}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &6753204918571529149
@@ -3869,7 +3869,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 125.959595, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -4255,7 +4255,7 @@ RectTransform:
   m_GameObject: {fileID: 4742344223759334305}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.7595351, y: 0.7595351, z: 0.7595351}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4685043525469207487}
@@ -4263,7 +4263,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 0, y: 228.18988}
+  m_AnchoredPosition: {x: 18, y: 181}
   m_SizeDelta: {x: 0, y: 665}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6300599208974864677
@@ -5327,7 +5327,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.35686275, g: 0, b: 0.02745098, a: 1}
+    m_SelectedColor: {r: 0.3584906, g: 0, b: 0.02693852, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1

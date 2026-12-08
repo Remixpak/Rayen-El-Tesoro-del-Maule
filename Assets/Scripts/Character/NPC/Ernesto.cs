@@ -5,9 +5,8 @@ public class Ernesto : MonoBehaviour
     private NpcDialog dialog;
 
     [Header("Conversaciones")]
-    [SerializeField] private ConversationTemplate conversation1;
-    [SerializeField] private ConversationTemplate conversation2;
-    [SerializeField] private ConversationTemplate conversation3;
+    [SerializeField] public ConversationTemplate conversation1;
+    
 
     [Header("Animator")]
     [SerializeField] private Animator animator;
@@ -30,7 +29,7 @@ public class Ernesto : MonoBehaviour
         dialog.OnDialogStarted += HandleDialogStarted;
         dialog.OnDialogFinished += HandleDialogFinished;
 
-        UpdateConversation();
+        
     }
 
     private void OnDestroy()
@@ -42,25 +41,7 @@ public class Ernesto : MonoBehaviour
         }
     }
 
-    public void UpdateConversation()
-    {
-        if (GameManager.Instance == null) return;
-
-        switch (GameManager.Instance.MisionesState)
-        {
-            case Misiones.sinMision:
-                currentConversation = conversation1;
-                break;
-            case Misiones.guadridaCuatreros:
-                currentConversation = conversation2;
-                break;
-            default:
-                currentConversation = conversation3;
-                break;
-        }
-
-        dialog.conversation = currentConversation;
-    }
+    
 
     private void HandleDialogStarted()
     {

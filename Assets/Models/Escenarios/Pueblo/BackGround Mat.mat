@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-6404957501957892495
+--- !u!114 &-8615860564840766361
 MonoBehaviour:
   m_ObjectHideFlags: 11
   m_CorrespondingSourceObject: {fileID: 0}
@@ -20,9 +20,9 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Pasto
+  m_Name: BackGround Mat
   m_Shader: {fileID: -6465566751694194690, guid: 9097a448ad591714690111f03939975e, type: 3}
-  m_Parent: {fileID: 2100000, guid: 62705b545f0ed394c867ad09af3bcb61, type: 2}
+  m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords: []
@@ -38,29 +38,48 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - MainTex:
-        m_Texture: {fileID: 2800000, guid: 3fd6c18b4e7807a4bbee8e638cb425bf, type: 3}
+        m_Texture: {fileID: 2800000, guid: ef2ecf3622e95f442bc3644bef90c657, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - Mask_R_Emission:
-        m_Texture: {fileID: 2800000, guid: 3fd6c18b4e7807a4bbee8e638cb425bf, type: 3}
+        m_Texture: {fileID: 2800000, guid: ef2ecf3622e95f442bc3644bef90c657, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: ef2ecf3622e95f442bc3644bef90c657, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - Brightness_Rim: 3.43
-    - Rim_Power: 2.09
-    - ShadowStengthOverRim: 0.855
-    - Toon_Ramp_Offset: 0.597
-    - Toon_Ramp_Smoothness: 0.15
-    - _DayNightBlend: 0.004980811
-    - _Glossiness: 0.5
-    - _Smoothness: 0.5
+    - Brightness_Rim: 0
+    - Rim_Power: 10
+    - ShadowStengthOverRim: 0
+    - Toon_Ramp_Offset: 0
+    - Toon_Ramp_Smoothness: 0
+    - _Cutoff: 0.5
+    - _DayNightBlend: 0.91486555
+    - _QueueControl: 0
+    - _QueueOffset: 0
+    - _ToonRampOffset: 0.97
+    - _ToonRampSmoothness: 0.23
     m_Colors:
     - Toon_Ramp_Tint: {r: 0, g: 0, b: 0, a: 1}
-    - _Color: {r: 0.13436095, g: 0.2216415, b: 0.4264151, a: 1}
-    - _DayColor: {r: 0.5564471, g: 0.83076674, b: 0.90188676, a: 0}
-    - _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
-    - _NightColor: {r: 0.14057398, g: 0, b: 0.5396226, a: 0}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _DayColor: {r: 1, g: 1, b: 1, a: 0}
+    - _NightColor: {r: 0.28627452, g: 0.043137256, b: 0.9764706, a: 0}
+    - _ToonRampTining: {r: 0.6301887, g: 0.15100746, b: 0.15100746, a: 0}
     - _UVScale: {r: 1, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

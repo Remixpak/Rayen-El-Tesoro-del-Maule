@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: MFondo
+  m_Name: MCielo
   m_Shader: {fileID: -6465566751694194690, guid: 9097a448ad591714690111f03939975e, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -25,11 +25,11 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - MainTex:
-        m_Texture: {fileID: 2800000, guid: b314c72f78c38dd45a6cecfb5ab1ad69, type: 3}
+        m_Texture: {fileID: 2800000, guid: b809af985d7f00749bf4e865bb1e4a58, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - Mask_R_Emission:
-        m_Texture: {fileID: 2800000, guid: b314c72f78c38dd45a6cecfb5ab1ad69, type: 3}
+        m_Texture: {fileID: 2800000, guid: b809af985d7f00749bf4e865bb1e4a58, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseMap:
@@ -57,7 +57,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: b314c72f78c38dd45a6cecfb5ab1ad69, type: 3}
+        m_Texture: {fileID: 2800000, guid: b809af985d7f00749bf4e865bb1e4a58, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
@@ -105,7 +105,7 @@ Material:
     - _ClearCoatSmoothness: 0
     - _Cull: 2
     - _Cutoff: 0.5
-    - _DayNightBlend: 0.004980811
+    - _DayNightBlend: 0.91486555
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
@@ -146,7 +146,7 @@ Material:
     - _White: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
---- !u!114 &3248719070643760510
+--- !u!114 &6543588328133693825
 MonoBehaviour:
   m_ObjectHideFlags: 11
   m_CorrespondingSourceObject: {fileID: 0}

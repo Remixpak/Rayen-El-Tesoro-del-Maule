@@ -142,8 +142,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DayNigthCycle
   dayDurationMinutes: 0.5
   nightDurationMinutes: 0.5
-  directionalLight: {fileID: 8498339777776915125}
   usarRotacionInicialDelEditor: 1
   rotacionPersonalizadaBase: {x: 50, y: -30, z: 0}
-  targetMaterials: []
-  transitionWindow: 0.1
+  targetMaterials:
+  - {fileID: 2100000, guid: 62705b545f0ed394c867ad09af3bcb61, type: 2}
+  - {fileID: 2100000, guid: 2f2d45e817c6a9148b97924162a9d5e4, type: 2}
+  - {fileID: 2100000, guid: 866e2d6d2e654b44da3542df0aa84cc6, type: 2}
+  - {fileID: 2100000, guid: e0884ba9d121eae4c890327c3fa6e889, type: 2}
+  - {fileID: 2100000, guid: 895cc170823ff9a49b94f45b6b487a09, type: 2}
+  - {fileID: 2100000, guid: 6761c5a8d0e39894b8acb700f0dac9d5, type: 2}
+  - {fileID: 2100000, guid: 6761c5a8d0e39894b8acb700f0dac9d5, type: 2}
+  - {fileID: 2100000, guid: 541102873e6f82c44aa06319274178ff, type: 2}
+  - {fileID: 2100000, guid: 5b7cbbc036996414e9d966b526eb79db, type: 2}
+  - {fileID: 2100000, guid: e7905e174257fa64aadc04df22f7e4fc, type: 2}
+  - {fileID: 2100000, guid: 5b7cbbc036996414e9d966b526eb79db, type: 2}
+  transitionWindow: 0.5

@@ -1,3 +1,4 @@
+using UnityEditor.Rendering.LookDev;
 using UnityEngine;
 
 public class TutorialDialog : MonoBehaviour
@@ -27,7 +28,10 @@ public class TutorialDialog : MonoBehaviour
 
     private void Refresh()
     {
-        if (npcDialog == null) return;
+        if (npcDialog == null)
+        {
+            Debug.Log("No hay npcDialog");
+        }
 
         bool gamepad = InputDeviceTracker.UsingGamepad;
         npcDialog.conversation = gamepad ? gamepadDialog : keyboardDialog;
