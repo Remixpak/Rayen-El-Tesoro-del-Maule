@@ -17,6 +17,8 @@ public class Pihuchen : MonoBehaviour, IDamageable
     [Header("Animaciones")]
     [SerializeField] private Animator animator ;
 
+    [Header("Audio")]
+    [SerializeField] private PihuchenAudio sfx;
 
 
 
@@ -103,6 +105,8 @@ public class Pihuchen : MonoBehaviour, IDamageable
     private int attackFire1Hash;
     private int attackFire2Hash;
 
+    private bool isInvulnerable = false; // le ponemos unos frames para que cuando se levante de la caida no caiga denuevo
+
 
     int fireCount = 0;
     int airGutsCount = 0;
@@ -138,6 +142,13 @@ public class Pihuchen : MonoBehaviour, IDamageable
     {
         player = GameManager.Instance.player.transform;
         SyncPlayerTarget("Start");
+
+        if(sfx != null)
+        {
+            sfx.PlayFlySound();
+        }
+
+
 
         if(animator != null)
         {
@@ -219,6 +230,13 @@ private void SyncPlayerTarget(string reason)
         if (!(leftDead && rightDead)) return;
 
         areWingsDestroyed = true;
+
+
+        if(sfx != null)
+        {
+            sfx.StopFlySound();
+        }
+
 
         if(animator != null)
         {
@@ -346,6 +364,12 @@ private void SyncPlayerTarget(string reason)
     private IEnumerator WindGustRoutine()
     {
         Debug.Log("ataque ala");
+
+        if(sfx != null)
+        {
+            sfx.PlayWind();
+        }
+
         isPerformingAction = true;
 
         if(animator != null)
@@ -398,6 +422,11 @@ private void SyncPlayerTarget(string reason)
     {
         isPerformingAction = true;
         SetBeamActive(true);
+
+        if(sfx != null)
+        {
+            sfx.PlayFire();
+        }
 
 
         if (animator != null)
@@ -551,8 +580,18 @@ private void SyncPlayerTarget(string reason)
         Debug.Log("[Pihuchen] Tiempo de vulnerabilidad terminado. ¡Las alas se han regenerado!");
         ResetWings();
 
+        currentState = PihuchenState.MoveAround;
+
+        isInvulnerable = true;
+
 
         isPerformingAction = true;
+
+        if(sfx != null)
+        {
+            sfx.PlayRefly();
+            sfx.PlayFlySound();
+        }
 
 
         if (animator != null) animator.SetBool(isFlyingHash, true);
@@ -579,6 +618,8 @@ private void SyncPlayerTarget(string reason)
         transform.position = endPos;
 
         yield return null;
+
+        isInvulnerable = false;
 
         isPerformingAction = false;
 
@@ -614,10 +655,22 @@ private void SyncPlayerTarget(string reason)
 
     public void TakeDamage(float amount, Vector3 hitDirection)
     {
-        
+        if (isInvulnerable)
+        {
+            return;
+        }
+
+
+
         if (!areWingsDestroyed) return; 
 
         currentBodyHealth -= amount;
+
+        if(sfx != null)
+        {
+            sfx.PlayHurt();
+        }
+
         Debug.Log($"[Pihuchen] El cuerpo recibió {amount} de daño. Vida restante: {currentBodyHealth}");
 
         if (currentBodyHealth <= 0)
@@ -629,6 +682,13 @@ private void SyncPlayerTarget(string reason)
     private void Die()
     {
         Debug.Log("[Pihuchen] ¡El jefe ha sido derrotado!");
+
+        if(sfx != null)
+        {
+            sfx.StopFlySound();
+            sfx.PlayDeath();
+        }
+
         OnDefeated?.Invoke();
         Destroy(gameObject);
     }

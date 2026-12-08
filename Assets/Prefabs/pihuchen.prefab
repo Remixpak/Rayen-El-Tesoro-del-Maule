@@ -413,6 +413,7 @@ GameObject:
   m_Component:
   - component: {fileID: 726816902776594448}
   - component: {fileID: 8273834627746693775}
+  - component: {fileID: 425425981431407082}
   m_Layer: 0
   m_Name: VisualModel
   m_TagString: Enemy
@@ -453,6 +454,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pihuchen
   animator: {fileID: 4345505673145844337}
+  sfx: {fileID: 425425981431407082}
   maxBodyHealth: 800
   moveSpeed: 5
   attackRange: 15
@@ -487,6 +489,27 @@ MonoBehaviour:
   groundYCoord: 0
   flyYCoord: 5
   logTargetDebug: 1
+--- !u!114 &425425981431407082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 952155534931536462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f3be70b641137647a91ced2cd5c8c27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PihuchenAudio
+  death: {fileID: 11400000, guid: bdb6c3cf00d529a4d9d8d51efc574374, type: 2}
+  hurt: {fileID: 11400000, guid: 2c1b24134e35e5b44b2cef722260295c, type: 2}
+  laugh: {fileID: 11400000, guid: 80527aaf76447f74e879db8545857aea, type: 2}
+  refly: {fileID: 11400000, guid: 71fb7b631c63a1849b53e497a2f6a52c, type: 2}
+  fire: {fileID: 11400000, guid: 400f2a5f4f55d3c45be1d7378ea4e901, type: 2}
+  wind: {fileID: 11400000, guid: 87eb41b450cdc114cb595c0311066d4e, type: 2}
+  fly: {fileID: 11400000, guid: 2feaef152c5e1e84eb927bd7279bfb5c, type: 2}
+  laughCheckInterval: 5
+  laughChance: 30
 --- !u!1 &1521601064070945119
 GameObject:
   m_ObjectHideFlags: 0

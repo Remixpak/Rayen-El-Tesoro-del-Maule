@@ -112,6 +112,12 @@ public class EnemyHealth : MonoBehaviour, IDamageable
             animator.SetTrigger(deathHash);
         }
 
+        if(sfx != null)
+        {
+            sfx.PlayDeath();
+        }
+
+
         // 2. Desactivamos la IA para que deje de disparar y moverse
         Cuatrero ia = GetComponent<Cuatrero>();
         if (ia != null)
