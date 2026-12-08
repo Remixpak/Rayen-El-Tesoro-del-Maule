@@ -169,9 +169,6 @@
             "m_Id": "2e57f0e25ef84790a2e96a8d4e68ba27"
         },
         {
-            "m_Id": "14dcdebfaef644e5b507c90cdca86f5f"
-        },
-        {
             "m_Id": "16fd875652f942508b29e745921809a1"
         },
         {
@@ -276,20 +273,6 @@
                     "m_Id": "5bb963639dbd4ed88e674ff76938ed59"
                 },
                 "m_SlotId": -713241712
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
-                    "m_Id": "14dcdebfaef644e5b507c90cdca86f5f"
-                },
-                "m_SlotId": 1
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "869fe8cb72874c72aabcc111591a62cd"
-                },
-                "m_SlotId": 1
             }
         },
         {
@@ -455,9 +438,9 @@
             },
             "m_InputSlot": {
                 "m_Node": {
-                    "m_Id": "14dcdebfaef644e5b507c90cdca86f5f"
+                    "m_Id": "869fe8cb72874c72aabcc111591a62cd"
                 },
-                "m_SlotId": 0
+                "m_SlotId": 1
             }
         },
         {
@@ -1431,45 +1414,6 @@
     "m_DefaultValue": 0.0,
     "m_Labels": [],
     "m_LiteralMode": false
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.NegateNode",
-    "m_ObjectId": "14dcdebfaef644e5b507c90cdca86f5f",
-    "m_Group": {
-        "m_Id": ""
-    },
-    "m_Name": "Negate",
-    "m_DrawState": {
-        "m_Expanded": true,
-        "m_Position": {
-            "serializedVersion": "2",
-            "x": -2135.091064453125,
-            "y": -919.5357666015625,
-            "width": 207.9998779296875,
-            "height": 277.77777099609377
-        }
-    },
-    "m_Slots": [
-        {
-            "m_Id": "89b297ec1b0943e09ae098226561e68c"
-        },
-        {
-            "m_Id": "b8e25dd9ed6246da8b652ec7aa9e55ac"
-        }
-    ],
-    "synonyms": [
-        "invert",
-        "opposite"
-    ],
-    "m_Precision": 0,
-    "m_PreviewExpanded": true,
-    "m_DismissedVersion": 0,
-    "m_PreviewMode": 0,
-    "m_CustomColors": {
-        "m_SerializableColors": []
-    }
 }
 
 {
@@ -2743,8 +2687,8 @@
     "m_ObjectId": "4aa6576c4c65465d86147d20f81bfc90",
     "m_Title": "ToonLighting",
     "m_Position": {
-        "x": -2699.0,
-        "y": -479.0
+        "x": -2699.199951171875,
+        "y": -480.7999267578125
     }
 }
 
@@ -3594,8 +3538,8 @@
     "m_ObjectId": "6d2776bd933549ee8c1c321fc41840f6",
     "m_Title": "Mask",
     "m_Position": {
-        "x": 148.0,
-        "y": -950.0
+        "x": 147.2001953125,
+        "y": -951.9999389648438
     }
 }
 
@@ -4179,31 +4123,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
-    "m_ObjectId": "89b297ec1b0943e09ae098226561e68c",
-    "m_Id": 0,
-    "m_DisplayName": "In",
-    "m_SlotType": 0,
-    "m_Hidden": false,
-    "m_ShaderOutputName": "In",
-    "m_StageCapability": 3,
-    "m_Value": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 0.0
-    },
-    "m_DefaultValue": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 0.0
-    },
-    "m_LiteralMode": false
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.BlockNode",
     "m_ObjectId": "8b50305982634f1faf1a24adc93167ef",
     "m_Group": {
@@ -4519,8 +4438,8 @@
     "m_ObjectId": "9289c7fbccec46adb299de89becd3136",
     "m_Title": "Texture",
     "m_Position": {
-        "x": -1547.0,
-        "y": -1555.0
+        "x": -1547.9998779296875,
+        "y": -1556.7999267578125
     }
 }
 
@@ -5410,31 +5329,6 @@
         "m_SerializableColors": []
     },
     "m_SerializedDescriptor": "SurfaceDescription.NormalTS"
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
-    "m_ObjectId": "b8e25dd9ed6246da8b652ec7aa9e55ac",
-    "m_Id": 1,
-    "m_DisplayName": "Out",
-    "m_SlotType": 1,
-    "m_Hidden": false,
-    "m_ShaderOutputName": "Out",
-    "m_StageCapability": 3,
-    "m_Value": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 0.0
-    },
-    "m_DefaultValue": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 0.0
-    },
-    "m_LiteralMode": false
 }
 
 {
@@ -6614,8 +6508,8 @@
     "m_ObjectId": "ea79bb2fb03845db8aeb1b2c7547ddde",
     "m_Title": "RimLight",
     "m_Position": {
-        "x": -1717.0,
-        "y": -1009.0
+        "x": -1717.599853515625,
+        "y": -1011.1998901367188
     }
 }
 
