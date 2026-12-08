@@ -14,6 +14,11 @@ public enum PihuchenState
 
 public class Pihuchen : MonoBehaviour, IDamageable
 {
+    [Header("Animaciones")]
+    [SerializeField] private Animator animator ;
+
+
+
 
     public event Action OnDefeated;
     [Header("Vida del Cuerpo")]
@@ -91,6 +96,14 @@ public class Pihuchen : MonoBehaviour, IDamageable
 
     private float BeamRange => attackRange * fireBeamRangeMultiplier;
 
+    //animaciones
+
+    private int isFlyingHash;
+    private int attackWingsHash;
+    private int attackFire1Hash;
+    private int attackFire2Hash;
+
+
     int fireCount = 0;
     int airGutsCount = 0;
 
@@ -99,6 +112,17 @@ public class Pihuchen : MonoBehaviour, IDamageable
     private void Awake()
     {
         currentBodyHealth = maxBodyHealth;
+
+        if(animator  == null)
+        {
+            animator  = GetComponent<Animator>();
+        }
+
+        isFlyingHash = Animator.StringToHash("IsFlying");
+        attackWingsHash = Animator.StringToHash("AttackWings");
+        attackFire1Hash = Animator.StringToHash("AttackFire1");
+        attackFire2Hash = Animator.StringToHash("AttackFire2");
+
         if (fireBeamLine != null)
         {
             fireBeamLine.useWorldSpace = true;
@@ -114,6 +138,13 @@ public class Pihuchen : MonoBehaviour, IDamageable
     {
         player = GameManager.Instance.player.transform;
         SyncPlayerTarget("Start");
+
+        if(animator != null)
+        {
+            animator.SetBool(isFlyingHash, true);
+        }
+
+
     }
 
     private void Update()
@@ -188,6 +219,12 @@ private void SyncPlayerTarget(string reason)
         if (!(leftDead && rightDead)) return;
 
         areWingsDestroyed = true;
+
+        if(animator != null)
+        {
+            animator.SetBool(isFlyingHash, false);
+        }
+
 
         CancelCurrentAction();
 
@@ -310,6 +347,13 @@ private void SyncPlayerTarget(string reason)
     {
         Debug.Log("ataque ala");
         isPerformingAction = true;
+
+        if(animator != null)
+        {
+            animator.SetTrigger(attackWingsHash);
+        }
+
+
         float elapsed = 0f;
         while (elapsed < windTelegraphDuration)
         {
@@ -354,6 +398,16 @@ private void SyncPlayerTarget(string reason)
     {
         isPerformingAction = true;
         SetBeamActive(true);
+
+
+        if (animator != null)
+        {
+            if (UnityEngine.Random.value > 0.5f)
+                animator.SetTrigger(attackFire1Hash);
+            else
+                animator.SetTrigger(attackFire2Hash);
+        }
+
 
         bool hasDealtBeamDamage = false;
         Vector3 fixedAimPoint = player.position + Vector3.up * aimHeightOffset;
@@ -491,26 +545,48 @@ private void SyncPlayerTarget(string reason)
 }
 
     private IEnumerator VulnerableRoutine()
-{
-    yield return new WaitForSeconds(vulnerableDuration);
-
-    Debug.Log("[Pihuchen] Tiempo de vulnerabilidad terminado. ¡Las alas se han regenerado, se levanta y vuelve a volar!");
-    ResetWings();
-
-    // CORRECCIÓN: Calculamos la altura de vuelo sumando flyYCoord por encima del suelo actual
-    float targetY = groundYCoord + flyYCoord;
-    if (Physics.Raycast(transform.position + Vector3.up * 5f, Vector3.down, out RaycastHit hit, 100f, hitMask))
     {
-        targetY = hit.point.y + flyYCoord;
+        yield return new WaitForSeconds(vulnerableDuration);
+
+        Debug.Log("[Pihuchen] Tiempo de vulnerabilidad terminado. ¡Las alas se han regenerado!");
+        ResetWings();
+
+
+        isPerformingAction = true;
+
+
+        if (animator != null) animator.SetBool(isFlyingHash, true);
+
+        float elapsed = 0f;
+        float duration = 1.5f;
+        Vector3 startPos = transform.position;
+
+        // Calculamos a qué altura queremos llegar
+        float targetY = groundYCoord + flyYCoord;
+        if (Physics.Raycast(transform.position + Vector3.up * 5f, Vector3.down, out RaycastHit hit, 100f, hitMask))
+        {
+            targetY = hit.point.y + flyYCoord;
+        }
+        Vector3 endPos = new Vector3(transform.position.x, targetY, transform.position.z);
+
+        while (elapsed < duration)
+        {
+            transform.position = Vector3.Lerp(startPos, endPos, elapsed / duration);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        transform.position = endPos;
+
+        yield return null;
+
+        isPerformingAction = false;
+
+        consecutiveAttacks = 0;
+        attackTimer = 0f;
+        vulnerableRoutine = null;
+        currentState = PihuchenState.MoveAround;
     }
-
-    transform.position = new Vector3(transform.position.x, targetY, transform.position.z);
-
-    consecutiveAttacks = 0;
-    attackTimer = 0f;
-    vulnerableRoutine = null;
-    currentState = PihuchenState.MoveAround;
-}
 
     private void FacePlayerSmoothly()
     {
