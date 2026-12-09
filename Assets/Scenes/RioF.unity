@@ -1904,7 +1904,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6452733177632159133, guid: 4a8cc9d2ec25c594a8a16ffd12ada682, type: 3}
       propertyPath: dayDurationMinutes
-      value: 0.5
+      value: 0.1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
