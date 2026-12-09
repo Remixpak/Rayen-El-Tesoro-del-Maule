@@ -1390,9 +1390,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bad2246d9d4c994984ff5f44a3cec4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Drago
-  conversation1: {fileID: 11400000, guid: 3b48f2f06901494498bf61a868d454d9, type: 2}
-  conversation2: {fileID: 11400000, guid: 4060c984f9b25a84eabcd35a525aafd5, type: 2}
-  conversation3: {fileID: 11400000, guid: 9b64c63bce7505e4b8c03c9bff689f0f, type: 2}
+  conversation1: {fileID: 11400000, guid: 0fdc406890328fa4ca4e2d78b195de58, type: 2}
+  conversation2: {fileID: 11400000, guid: 0ce4e85cf3f4f0942b4ebbdf97392d65, type: 2}
+  conversation3: {fileID: 11400000, guid: 0ce4e85cf3f4f0942b4ebbdf97392d65, type: 2}
 --- !u!1001 &177368379
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3888,7 +3888,7 @@ PrefabInstance:
     - target: {fileID: 527270630834050265, guid: 17c04658f5facc24eb9b9284f06c9983, type: 3}
       propertyPath: conversation
       value: 
-      objectReference: {fileID: 11400000, guid: 6882fc161a945cd4096e4e6fcb6bba4e, type: 2}
+      objectReference: {fileID: 11400000, guid: e2505b7fd1d90934187ddb6f72c75b3a, type: 2}
     - target: {fileID: 2491582776532126034, guid: 17c04658f5facc24eb9b9284f06c9983, type: 3}
       propertyPath: m_LocalPosition.x
       value: 478.4587
@@ -12229,7 +12229,7 @@ PrefabInstance:
     - target: {fileID: 527270630834050265, guid: 17c04658f5facc24eb9b9284f06c9983, type: 3}
       propertyPath: conversation
       value: 
-      objectReference: {fileID: 11400000, guid: 6882fc161a945cd4096e4e6fcb6bba4e, type: 2}
+      objectReference: {fileID: 11400000, guid: 54a0d847ec57b4d4faeb3477ca26c694, type: 2}
     - target: {fileID: 2491582776532126034, guid: 17c04658f5facc24eb9b9284f06c9983, type: 3}
       propertyPath: m_LocalPosition.x
       value: 477.66
