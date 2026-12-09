@@ -19,10 +19,12 @@ public class DeepForestManager : LevelManager
     private Pihuchen pihuchenBoss;
     private bool isSubscribedToBoss;
     [SerializeField] private AudioClip BgMusic;
+    [SerializeField] private AudioClip BgMusicCombat;
 
     protected override void Start()
     {
         base.Start();
+        //GameManager.Instance.currentTimeOfDay = TimeofDay.Day;
         Debug.Log("Start Del Deep");
         AudioManager.PlayMusic(BgMusic);
         if (victoryScreen != null)
@@ -153,6 +155,7 @@ public class DeepForestManager : LevelManager
         {
             pihuchen.SetActive(true);
             TrySubscribeToPihuchen();
+            AudioManager.PlayMusic(BgMusicCombat);
         }
         Debug.Log("BESTIAAAAAAAAAAA");
     }

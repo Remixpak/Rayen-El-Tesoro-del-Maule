@@ -25,6 +25,9 @@ public class GameManager : MonoBehaviour
     De ese modo si necesitamos comprobar algo hacemos GameManager.Instance.("nombre del evento") y nos devuelve true o false.
     eso a grandes rasgos
      */
+    private HashSet<string> openedChests = new HashSet<string>();
+
+    public bool puertaBosqueAbierta = false;
     public static GameManager Instance { get; private set; }
     [HideInInspector] public string nextSpawnPointID = "";
 
@@ -189,5 +192,15 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene("PrincipalPlaceHolder");
         Time.timeScale = 1f; 
 
+    }
+
+    public void MarkChestAsOpened(string chestId)
+    {
+        openedChests.Add(chestId);
+    }
+
+    public bool IsChestOpened(string chestId)
+    {
+        return openedChests.Contains(chestId);
     }
 }

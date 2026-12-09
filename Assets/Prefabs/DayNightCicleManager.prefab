@@ -41,7 +41,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 65924895224747836}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 12
   m_Type: 1
   m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
@@ -140,7 +140,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60ea9cf267f0fdb49a881ec28c6b3c33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayNigthCycle
-  dayDurationMinutes: 0.1
+  dayDurationMinutes: 0.5
   nightDurationMinutes: 0.5
   usarRotacionInicialDelEditor: 1
   rotacionPersonalizadaBase: {x: 50, y: -30, z: 0}

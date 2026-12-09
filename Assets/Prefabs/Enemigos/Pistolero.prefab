@@ -639,8 +639,8 @@ MonoBehaviour:
   - label: 
     pickupPrefab: {fileID: 880848351788069304, guid: 05122e69f4277fa4fba53fab956a7fe8, type: 3}
     chance: 100
-    minAmount: 1
-    maxAmount: 5
+    minAmount: 5
+    maxAmount: 10
   spawnHeight: 0.5
   scatterRadius: 0.6
 --- !u!114 &4743609549189509134

@@ -20,7 +20,11 @@ MonoBehaviour:
     DialogText: "Eres bonita as\xED que te lo dir\xE9"
     speakerSprite: {fileID: 21300000, guid: 920195f89abfff64b862be4e7a97ffdb, type: 3}
   - speakerName: Drago
-    DialogText: "La clave est\xE1 en el \xE1rbol sin punta"
+    DialogText: "La clave est\xE1 en el \xE1rbol Que es distinto al resto"
+    speakerSprite: {fileID: 21300000, guid: 920195f89abfff64b862be4e7a97ffdb, type: 3}
+  - speakerName: Drago
+    DialogText: "Si quieres saber m\xE1s visita a mi ex colega, ahora se dedica a
+      ser profesor en la escuela del pueblo"
     speakerSprite: {fileID: 21300000, guid: 920195f89abfff64b862be4e7a97ffdb, type: 3}
   - speakerName: Drago
     DialogText: "\xBFNo crees que merezco una recompensa? jeje"

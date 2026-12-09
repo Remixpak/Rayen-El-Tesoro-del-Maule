@@ -8,6 +8,27 @@ public class LockDoor : MonoBehaviour
     [SerializeField] private string openTriggerName = "Open";
 
     private bool isOpen = false;
+    private void Start() {
+        if (GameManager.Instance != null && GameManager.Instance.puertaBosqueAbierta)
+        {
+            isOpen = true;
+
+            // 1. Desactivar el collider para que no bloquee al jugador
+            Collider col = GetComponent<Collider>();
+            if (col != null)
+            {
+                col.enabled = false;
+            }
+
+            // 2. Mostrar la puerta visualmente abierta
+            if (doorAnimator != null)
+            {
+                doorAnimator.SetTrigger(openTriggerName);
+                // O si prefieres que aparezca abierta de inmediato sin reproducir la animación:
+                // doorAnimator.Play("NombreEstadoAbierto", 0, 1f);
+            }
+        }
+    }
         
     private void OnTriggerEnter(Collider other)
     {
@@ -37,7 +58,7 @@ public class LockDoor : MonoBehaviour
         {
             playerInventory.RemoveKey();
             isOpen = true;
-
+            GameManager.Instance.puertaBosqueAbierta = true;
             // Ejecutamos la animación
             if (doorAnimator != null)
             {

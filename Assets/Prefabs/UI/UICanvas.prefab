@@ -7399,6 +7399,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 1.9369
       objectReference: {fileID: 0}
+    - target: {fileID: 8698400877764033018, guid: 75b83385c3169f14bb42ac23cddcf1b6, type: 3}
+      propertyPath: areaKey
+      value: Constitucion
+      objectReference: {fileID: 0}
     - target: {fileID: 8925857937018167412, guid: 75b83385c3169f14bb42ac23cddcf1b6, type: 3}
       propertyPath: m_text
       value: "Constituci\xF3n"
@@ -7655,11 +7659,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 486465169351586429, guid: 75b83385c3169f14bb42ac23cddcf1b6, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 19
+      value: -410
       objectReference: {fileID: 0}
     - target: {fileID: 486465169351586429, guid: 75b83385c3169f14bb42ac23cddcf1b6, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 139
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: 486465169351586429, guid: 75b83385c3169f14bb42ac23cddcf1b6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -7691,11 +7695,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8698400877764033018, guid: 75b83385c3169f14bb42ac23cddcf1b6, type: 3}
       propertyPath: areaKey
-      value: Cementerio
+      value: Costa
       objectReference: {fileID: 0}
     - target: {fileID: 8925857937018167412, guid: 75b83385c3169f14bb42ac23cddcf1b6, type: 3}
       propertyPath: m_text
-      value: Cementerio
+      value: Costa
       objectReference: {fileID: 0}
     - target: {fileID: 8925857937018167412, guid: 75b83385c3169f14bb42ac23cddcf1b6, type: 3}
       propertyPath: m_margin.z

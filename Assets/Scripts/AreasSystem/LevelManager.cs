@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-
+using System.Collections.Generic;
 public class LevelManager : MonoBehaviour
 {
     public static LevelManager Instance { get; protected set; }
@@ -27,6 +27,9 @@ public class LevelManager : MonoBehaviour
     [Header("Spawn por Defecto (Si se entra por primera vez al juego)")]
     [SerializeField] private Transform defaultSpawnPoint;
 
+    [Header("Cofres de la Escena")]
+    [SerializeField] protected List<Chest> sceneChests = new List<Chest>();
+
     protected virtual void Awake()
     {
         if(Instance != null)
@@ -39,6 +42,7 @@ public class LevelManager : MonoBehaviour
     {
         Debug.Log("Start de la escena: " + SceneManager.GetActiveScene().name);
         PosicionarJugador();
+        InicializarCofres();
     }
 
     public virtual void NotifyExitTriggered(GameObject triggeredObject)
@@ -114,5 +118,32 @@ public class LevelManager : MonoBehaviour
         }
 
         if (cc != null) cc.enabled = true;
+    }
+
+    protected void InicializarCofres()
+    {
+        if (GameManager.Instance == null) return;
+
+        string sceneName = SceneManager.GetActiveScene().name;
+
+        foreach (Chest chest in sceneChests)
+        {
+            if (chest == null) continue;
+
+            // Combinamos el nombre de la escena + ID del cofre para evitar colisiones entre áreas
+            string uniqueId = $"{sceneName}_{chest.ChestId}";
+
+            if (GameManager.Instance.IsChestOpened(uniqueId))
+            {
+                Destroy(chest.gameObject);
+            }
+            else
+            {
+                chest.OnOpened.AddListener(() =>
+                {
+                    GameManager.Instance.MarkChestAsOpened(uniqueId);
+                });
+            }
+        }
     }
 }

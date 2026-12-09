@@ -17,6 +17,13 @@ public class Chest : MonoBehaviour
     [Header("Eventos")]
     [SerializeField] private UnityEvent onOpened; // para cualquier otra cosa que quieras disparar al abrir
 
+    [Header("Persistencia")]
+    [SerializeField] private string chestId; // Opcional; si se deja vacío, usa el nombre del GameObject
+    [SerializeField] private string openedStateName = "Open"; // Nombre del estado abierto en el Animator
+
+    public string ChestId => string.IsNullOrEmpty(chestId) ? gameObject.name : chestId;
+    public UnityEvent OnOpened => onOpened;
+
     public bool IsOpen { get; private set; }
 
     // true mientras se puede abrir (si ya esta abierto, el aviso deja de salir)
@@ -85,5 +92,16 @@ public class Chest : MonoBehaviour
 
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(lootPoint.position, 0.15f);
+    }
+
+    public void RestoreOpenedState()
+    {
+        IsOpen = true;
+
+        if (animator != null)
+        {
+            // Salta directo al final de la animación de abierto para que no se vea abriéndose de nuevo
+            animator.Play(openedStateName, 0, 1f);
+        }
     }
 }
