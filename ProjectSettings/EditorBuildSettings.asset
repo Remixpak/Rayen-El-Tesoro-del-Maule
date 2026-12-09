@@ -35,6 +35,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/RioF.unity
     guid: acbf1b76b1b06f34889bd7f75a65b0c1
+  - enabled: 1
+    path: Assets/Scenes/Costa.unity
+    guid: 19525d6b6db4ce54a926b3862a90af1d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

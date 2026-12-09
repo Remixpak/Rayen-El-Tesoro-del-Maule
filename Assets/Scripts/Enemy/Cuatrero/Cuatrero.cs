@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Diagnostics;
 using System.Linq;
 using UnityEngine;
 
@@ -52,6 +53,8 @@ public class Cuatrero : MonoBehaviour
 
     private Transform lastPlayerTransform;
 
+    public int Ajuste = 100;
+
     private void Awake()
     {
         sfx = GetComponent<EnemyAudio>();
@@ -78,7 +81,7 @@ public class Cuatrero : MonoBehaviour
             playerTargetLock = player.GetComponent<TargetLock>();
             if (playerTargetLock == null)
             {
-                Debug.LogWarning($"El objeto jugador '{player.name}' no tiene el script TargetLock acoplado.", this);
+                UnityEngine.Debug.LogWarning($"El objeto jugador '{player.name}' no tiene el script TargetLock acoplado.", this);
             }
         }
     }
@@ -112,6 +115,7 @@ public class Cuatrero : MonoBehaviour
 
             animator.SetBool(isMovingHash, isMoving);
         }
+        UnityEngine.Debug.Log("Estado actual: " + currentState);
     }
 
     private void SyncPlayerReference()

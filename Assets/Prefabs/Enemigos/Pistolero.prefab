@@ -656,7 +656,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cuatrero
   cuatreroData: {fileID: 11400000, guid: c2ba545315e270f40901347e18fc062a, type: 2}
-  sightRange: 15
+  sightRange: 9
   player: {fileID: 0}
   muzzle: {fileID: 607628859059436907}
   shootLine: {fileID: 3310197088490509652}
@@ -665,6 +665,7 @@ MonoBehaviour:
   shootTrigger: Shoot
   patrolPoints: []
   waypointTolerance: 0.5
+  Ajuste: 100
 --- !u!114 &8382420531445451852
 MonoBehaviour:
   m_ObjectHideFlags: 0

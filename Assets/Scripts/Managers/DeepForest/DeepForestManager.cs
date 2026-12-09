@@ -18,12 +18,13 @@ public class DeepForestManager : LevelManager
 
     private Pihuchen pihuchenBoss;
     private bool isSubscribedToBoss;
+    [SerializeField] private AudioClip BgMusic;
 
     protected override void Start()
     {
         base.Start();
         Debug.Log("Start Del Deep");
-
+        AudioManager.PlayMusic(BgMusic);
         if (victoryScreen != null)
         {
             victoryScreen.SetActive(false);

@@ -900,6 +900,7 @@ MonoBehaviour:
     spawnPoint: {fileID: 551997109}
   defaultSpawnPoint: {fileID: 551997109}
   criaPihuchen: {fileID: 5339879818757091279}
+  BgMusic: {fileID: 0}
 --- !u!4 &279564281 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3938751456261397537, guid: 05bcb315a3d96cf43857313535e9e3db, type: 3}
@@ -2146,7 +2147,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6303811601368014134, guid: 05bcb315a3d96cf43857313535e9e3db, type: 3}
       propertyPath: areaKey
-      value: Pueblo
+      value: Bar
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3996,14 +3997,6 @@ PrefabInstance:
     - target: {fileID: 813183267057351904, guid: fb3d4ef33fc7b4941a4b3dfe31f23dbd, type: 3}
       propertyPath: m_Name
       value: UI
-      objectReference: {fileID: 0}
-    - target: {fileID: 813183267057351904, guid: fb3d4ef33fc7b4941a4b3dfe31f23dbd, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4069795895312062264, guid: fb3d4ef33fc7b4941a4b3dfe31f23dbd, type: 3}
-      propertyPath: m_Enabled
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4069795895312062264, guid: fb3d4ef33fc7b4941a4b3dfe31f23dbd, type: 3}
       propertyPath: canvasMenu
@@ -7776,6 +7769,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7625574486640842647}
+  - component: {fileID: 7625574486640842648}
   m_Layer: 0
   m_Name: Bar
   m_TagString: Untagged
@@ -7973,6 +7967,19 @@ Transform:
   - {fileID: 67994194}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
+--- !u!114 &7625574486640842648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7104616683917151533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8de4da92063c74740afc7199d11fdeb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicAux
+  BgMusic: {fileID: 8300000, guid: d3f0c2e8fc4b23748843c2b57499c658, type: 3}
 --- !u!4 &7684337755458894658
 Transform:
   m_ObjectHideFlags: 0

@@ -11,6 +11,10 @@ public class ForestManager : LevelManager
     [SerializeField] private GameObject reja;
     public bool cuatrerosDestruidos = false;
 
+    [SerializeField] private AudioClip BgMusic;
+    [SerializeField] private AudioClip BgCuatreros;
+    [SerializeField] private AudioClip BgCuatrerosFin;
+
 
     protected override void Start()
     {
@@ -18,6 +22,7 @@ public class ForestManager : LevelManager
 
         if (GameManager.Instance.MisionesState != Misiones.guadridaCuatreros)
         {
+            AudioManager.PlayMusic(BgMusic);
             foreach (GameObject g in cuatreros)
             {
                 if (g != null)
@@ -32,6 +37,7 @@ public class ForestManager : LevelManager
         {
             enemyCount = FindObjectsByType<Cuatrero>(FindObjectsSortMode.None).Length;
             Debug.Log("Enemigos encontrados al iniciar: " + enemyCount);
+            AudioManager.PlayMusic(BgCuatreros);
             CheckEnemiesCompleted();
         }
 
@@ -61,6 +67,7 @@ public class ForestManager : LevelManager
     {
         if (enemyCount <= 0 && GameManager.Instance.MisionesState == Misiones.guadridaCuatreros)
         {
+            AudioManager.PlayMusic(BgCuatrerosFin);
             GameManager.Instance.MisionesState = Misiones.BusquedaPihuchen;
             cuatrerosDestruidos = true;
             Debug.Log("Cambiando Conversación: Misión busqueda Pihuchen activada.");
