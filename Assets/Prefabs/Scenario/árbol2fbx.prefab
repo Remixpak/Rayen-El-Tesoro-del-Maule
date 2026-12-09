@@ -680,6 +680,7 @@ GameObject:
   - component: {fileID: 7015750933670462089}
   - component: {fileID: 5703378978901261249}
   - component: {fileID: 3327751151078853644}
+  - component: {fileID: 8958071776409399184}
   m_Layer: 0
   m_Name: Cylinder
   m_TagString: Untagged
@@ -759,3 +760,24 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &8958071776409399184
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8842230381382856014}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.045690104, y: 0.063211605, z: 0.052904624}
+  m_Center: {x: 0, y: 0.0009640971, z: 0.026452357}

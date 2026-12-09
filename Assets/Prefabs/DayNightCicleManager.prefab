@@ -140,7 +140,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60ea9cf267f0fdb49a881ec28c6b3c33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayNigthCycle
-  dayDurationMinutes: 0.5
+  dayDurationMinutes: 0.1
   nightDurationMinutes: 0.5
   usarRotacionInicialDelEditor: 1
   rotacionPersonalizadaBase: {x: 50, y: -30, z: 0}
@@ -165,4 +165,10 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 43115dfdd43695740833af3be798ea5c, type: 2}
   - {fileID: 2100000, guid: 74aaf7da06e9a9a4789c5653c2690be9, type: 2}
   - {fileID: 2100000, guid: e5a6b9dc7a036d84f956d192c630acf5, type: 2}
+  - {fileID: 2100000, guid: fbf8fa9055e1fea4ea2fe1470e3f9334, type: 2}
+  - {fileID: 2100000, guid: 813de9a06c1710b44bd2d989d4dbefaf, type: 2}
+  - {fileID: 2100000, guid: c31e68a0a9d16ff4788373c92a8f1224, type: 2}
+  - {fileID: 2100000, guid: e2db4f6bbdb2e304b9db4a6216f07cf0, type: 2}
+  - {fileID: 2100000, guid: 1b28eb7046a0ec546a07d1f2bedad131, type: 2}
+  - {fileID: 2100000, guid: 65b1ebe2f7c2b34478e6eb2ba6d18482, type: 2}
   transitionWindow: 0.5
