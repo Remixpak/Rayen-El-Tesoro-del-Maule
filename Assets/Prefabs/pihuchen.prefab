@@ -472,12 +472,11 @@ MonoBehaviour:
   - {fileID: 393725526178420655}
   - {fileID: 2992801839570963079}
   fireMuzzle: {fileID: 5855067514384271509}
-  fireBeamLine: {fileID: 1794687974739254613}
-  fireBeamDuration: 3
+  fireballPrefab: {fileID: 4045127299865749349, guid: 2cb0bdbc8473ce148a50fde0da695627, type: 3}
+  fireballCount: 5
+  fireballInterval: 0.25
+  fireTelegraphDuration: 0.5
   aimHeightOffset: 1
-  fireBeamRangeMultiplier: 1.5
-  fireBeamMaxRange: 300
-  debugBeam: 1
   airGustPrefab: {fileID: 858068322461376700, guid: 3655ae484e8adb64b9859d6a303bd759, type: 3}
   windTelegraphDuration: 2
   attacksBeforeMoving: 2

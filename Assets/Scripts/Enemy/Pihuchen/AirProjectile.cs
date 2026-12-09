@@ -4,6 +4,7 @@ public class AirGustProjectile : MonoBehaviour
 {
     [SerializeField] private float speed = 15f;
     [SerializeField] private float lifetime = 5f; // Tiempo antes de autodestruirse si no acierta
+    [SerializeField] private int damage = 1; 
     private Rigidbody rb;
 
     private void Awake()
@@ -36,21 +37,17 @@ public class AirGustProjectile : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        // Detectar colisión con el jugador
         if (other.CompareTag("Player"))
         {
-            Debug.Log("[AirGust] ¡La ráfaga golpeó al jugador!");
-            // Aquí puedes restar vida al jugador si tienes un script de salud
-            PlayerStats s = other.GetComponent<PlayerStats>();
-            if(s != null)
+            PlayerStats s = other.GetComponentInParent<PlayerStats>();
+            if (s != null)
             {
-                s.TakeDamage(1);
+                s.TakeDamage(damage);
             }
             Destroy(gameObject);
         }
         else if (!other.CompareTag("Enemy"))
         {
-            // Opcional: destruir al chocar con paredes u otros objetos (excepto el propio enemigo)
             Destroy(gameObject);
         }
     }

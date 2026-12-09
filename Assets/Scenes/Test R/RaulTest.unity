@@ -1601,7 +1601,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 693732807691994788, guid: ed0da22c2d37aa34286428bf7f89de90, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 726816902776594448, guid: ed0da22c2d37aa34286428bf7f89de90, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1627,6 +1627,10 @@ PrefabInstance:
       propertyPath: sfx
       value: 
       objectReference: {fileID: 410133776}
+    - target: {fileID: 8273834627746693775, guid: ed0da22c2d37aa34286428bf7f89de90, type: 3}
+      propertyPath: fireballPrefab
+      value: 
+      objectReference: {fileID: 4045127299865749349, guid: 2cb0bdbc8473ce148a50fde0da695627, type: 3}
     - target: {fileID: 8367143918143810601, guid: ed0da22c2d37aa34286428bf7f89de90, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -7401,6 +7405,18 @@ PrefabInstance:
     - target: {fileID: 9063314074550336655, guid: a21918bb3a85b2b47b3a012ac1fa0b0d, type: 3}
       propertyPath: m_LocalPosition.z
       value: 3.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 9202041229490344964, guid: a21918bb3a85b2b47b3a012ac1fa0b0d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9202041229490344964, guid: a21918bb3a85b2b47b3a012ac1fa0b0d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9202041229490344964, guid: a21918bb3a85b2b47b3a012ac1fa0b0d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
