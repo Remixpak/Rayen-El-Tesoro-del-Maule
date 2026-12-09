@@ -76,9 +76,14 @@ public class LevelManager : MonoBehaviour
     {
         Debug.Log("Posicionando al jugador en el spawn correcto...");
         GameObject player = GameObject.FindWithTag("Player");
-        if (player == null) return;
+        if (player == null)
+        {
+            Debug.LogWarning("PosicionarJugador: No se encontró ningún objeto con tag 'Player'.");
+            return;
+        }
 
         Transform targetSpawn = null;
+        string origenSpawn = "";
 
         // Revisamos si el GameManager tiene un ID guardado
         Debug.Log("ID de spawn a buscar: " + (GameManager.Instance != null ? GameManager.Instance.nextSpawnPointID : "GameManager no encontrado"));
@@ -86,28 +91,34 @@ public class LevelManager : MonoBehaviour
         {
             string targetID = GameManager.Instance.nextSpawnPointID;
             Debug.Log($"Buscando spawn con ID: {targetID}");
-            // Buscamos entre todas las salidas de este mapa cu�l coincide con ese ID
+
             foreach (var exit in mapExits)
             {
                 if (exit.spawnIDToTrigger == targetID && exit.spawnPoint != null)
                 {
                     targetSpawn = exit.spawnPoint;
-                    Debug.Log("Spawn encontrado: " + targetID);
+                    origenSpawn = $"Salida '{exit.exitName}' (ID: {targetID})";
+                    Debug.Log($"Spawn encontrado: {origenSpawn} -> Objeto '{targetSpawn.name}' en {targetSpawn.position}", targetSpawn);
                     break;
                 }
+            }
+
+            if (targetSpawn == null)
+            {
+                Debug.LogWarning($"No se encontró ningún spawn válido para el ID '{targetID}'. Se usará el spawn por defecto.");
             }
 
             // Limpiamos el ID para que no afecte futuros respawns accidentales
             GameManager.Instance.nextSpawnPointID = "";
         }
 
-        // Si no se encontr� un spawn espec�fico (por ejemplo, es la primera vez que abres el juego), usamos el por defecto
+        // Si no se encontró un spawn específico, usamos el por defecto
         if (targetSpawn == null)
         {
             targetSpawn = defaultSpawnPoint;
+            origenSpawn = "defaultSpawnPoint";
         }
 
-        // Movemos al jugador a la posici�n exacta (desactivando el CharacterController temporalmente si usas uno para evitar bugs de f�sicas)
         CharacterController cc = player.GetComponent<CharacterController>();
         if (cc != null) cc.enabled = false;
 
@@ -115,6 +126,11 @@ public class LevelManager : MonoBehaviour
         {
             player.transform.position = targetSpawn.position;
             player.transform.rotation = targetSpawn.rotation;
+            Debug.Log($"Jugador '{player.name}' posicionado en [{origenSpawn}] -> Objeto: '{targetSpawn.name}' | Posición final: {player.transform.position}", targetSpawn);
+        }
+        else
+        {
+            Debug.LogError($"PosicionarJugador: targetSpawn es NULL (tampoco hay defaultSpawnPoint asignado). El jugador se quedó en {player.transform.position}", player);
         }
 
         if (cc != null) cc.enabled = true;

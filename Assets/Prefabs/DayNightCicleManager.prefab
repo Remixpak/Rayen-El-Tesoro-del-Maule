@@ -41,7 +41,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 65924895224747836}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 12
   m_Type: 1
   m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
@@ -171,4 +171,9 @@ MonoBehaviour:
   - {fileID: 2100000, guid: e2db4f6bbdb2e304b9db4a6216f07cf0, type: 2}
   - {fileID: 2100000, guid: 1b28eb7046a0ec546a07d1f2bedad131, type: 2}
   - {fileID: 2100000, guid: 65b1ebe2f7c2b34478e6eb2ba6d18482, type: 2}
+  - {fileID: 2100000, guid: 895cc170823ff9a49b94f45b6b487a09, type: 2}
+  - {fileID: 2100000, guid: e0884ba9d121eae4c890327c3fa6e889, type: 2}
+  - {fileID: 2100000, guid: 2f2d45e817c6a9148b97924162a9d5e4, type: 2}
+  - {fileID: 2100000, guid: 62705b545f0ed394c867ad09af3bcb61, type: 2}
+  - {fileID: 2100000, guid: 6761c5a8d0e39894b8acb700f0dac9d5, type: 2}
   transitionWindow: 0.5

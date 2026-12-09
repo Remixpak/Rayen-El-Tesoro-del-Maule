@@ -6,13 +6,17 @@ public enum tipoCria
     gato,
     perro
 }
-public class CriaPihuchen: MonoBehaviour
+
+public class CriaPihuchen : MonoBehaviour
 {
     public tipoCria tipo;
-    void OnDestroy()
+
+    public void CompletarCria()
     {
+        if (GameManager.Instance == null) return;
+
         GameManager.Instance.UpdateCriasPihuchen();
-        switch(tipo)
+        switch (tipo)
         {
             case tipoCria.conejo:
                 GameManager.Instance.cria1Destruida = true;

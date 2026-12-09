@@ -1868,7 +1868,7 @@ MonoBehaviour:
   playerJump: 1.5
   turnSmoothTime: 0.1
   playerGravity: -20
-  sprintSpeed: 10
+  sprintSpeed: 15
   cinemachineCameraTarget: {fileID: 652480911970557790}
   mouseSensitivity: 0.1
   gamepadSensitivity: 150
@@ -4032,7 +4032,7 @@ GameObject:
   - component: {fileID: 8673939874118932799}
   m_Layer: 0
   m_Name: PlayerObj
-  m_TagString: Player
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

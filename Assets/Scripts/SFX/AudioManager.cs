@@ -32,6 +32,7 @@ public class AudioManager : MonoBehaviour
         musicSource.playOnAwake = false;
         musicSource.spatialBlend = 0f;
         musicSource.loop = true;
+        musicSource.ignoreListenerPause = true;
         musicSource.outputAudioMixerGroup = musicGroup;
 
         // Pool de canales para SFX simultáneos
