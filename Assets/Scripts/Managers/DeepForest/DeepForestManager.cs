@@ -1,7 +1,8 @@
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
-
+using UnityEngine.Video;
+using UnityEngine.SceneManagement;
 public class DeepForestManager : LevelManager
 {
     public GameObject Reja;
@@ -20,6 +21,12 @@ public class DeepForestManager : LevelManager
     private bool isSubscribedToBoss;
     [SerializeField] private AudioClip BgMusic;
     [SerializeField] private AudioClip BgMusicCombat;
+
+    public VideoPlayer vdp;
+    public GameObject ui;
+    public GameObject hud;
+
+    public GameObject CanvasVideo;
 
     protected override void Start()
     {
@@ -93,18 +100,37 @@ public class DeepForestManager : LevelManager
 
     private void HandlePihuchenDefeated()
     {
-        Debug.Log("Se LLamó al Handle");
+        Debug.Log("Se llamó al Handle");
         UnsubscribeFromPihuchen();
 
-        if (victoryScreen != null)
+        if (vdp != null)
         {
-            victoryScreen.SetActive(true);
-            Debug.Log("[DeepForestManager] VictoryScreen activada.", this);
+            AudioManager.StopMusic();
+            AudioManager.StopAllSfx();
+            ui.SetActive(false);
+            hud.SetActive(false);
+            CanvasVideo.SetActive(true);
+
+            vdp.isLooping = false; // Asegura que no se repita en bucle
+            vdp.loopPointReached += OnVideoFinished; // Se suscribe al evento de fin
+            vdp.frame = 0;
+            vdp.Play();
         }
         else
         {
-            Debug.LogWarning("[DeepForestManager] No se asignó 'victoryScreen' en el Inspector.", this);
+            Debug.LogWarning("[DeepForestManager] No se asignó 'vdp' en el Inspector.", this);
         }
+    }
+
+    private void OnVideoFinished(VideoPlayer source)
+    {
+        vdp.frame = 0;
+        source.loopPointReached -= OnVideoFinished; 
+        ui.SetActive(true);
+        victoryScreen.SetActive(true);
+        
+        CanvasVideo.SetActive(false);
+        //SceneManager.LoadScene("PrincipalPlaceHolder"); 
     }
 
     public void TestSwitch()
