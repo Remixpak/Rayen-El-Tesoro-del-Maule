@@ -240,6 +240,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 351437879729277971, guid: 1f7d517c80e48c44c80015eb19653e07, type: 3}
+      propertyPath: conversation
+      value: 
+      objectReference: {fileID: 11400000, guid: 62c9fa21f6c9d974b93f694bfedeb674, type: 2}
     - target: {fileID: 2417101934955908640, guid: 1f7d517c80e48c44c80015eb19653e07, type: 3}
       propertyPath: conversation1
       value: 
@@ -899,6 +903,7 @@ MonoBehaviour:
     spawnIDToTrigger: DePuebloABar
     spawnPoint: {fileID: 551997109}
   defaultSpawnPoint: {fileID: 551997109}
+  sceneChests: []
   criaPihuchen: {fileID: 5339879818757091279}
   BgMusic: {fileID: 0}
 --- !u!4 &279564281 stripped
@@ -4334,6 +4339,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 351437879729277971, guid: 1f7d517c80e48c44c80015eb19653e07, type: 3}
+      propertyPath: conversation
+      value: 
+      objectReference: {fileID: 11400000, guid: 9026c79b0bcbed14eab4603ff4d43bb9, type: 2}
     - target: {fileID: 2417101934955908640, guid: 1f7d517c80e48c44c80015eb19653e07, type: 3}
       propertyPath: conversation1
       value: 
@@ -4642,6 +4651,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc7db1b6399218d4c8e69e62c4672617, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  puertaBosqueAbierta: 0
   nextSpawnPointID: 
   player: {fileID: 0}
   MisionesState: 0
