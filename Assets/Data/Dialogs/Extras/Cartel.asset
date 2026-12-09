@@ -12,4 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7ebfa04b912309468024c8b6fce7787, type: 3}
   m_Name: Cartel
   m_EditorClassIdentifier: Assembly-CSharp::ConversationTemplate
-  conversationLines: []
+  conversationLines:
+  - speakerName: Letrero
+    DialogText: Ofrenda
+    speakerSprite: {fileID: 0}

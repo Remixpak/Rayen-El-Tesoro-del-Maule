@@ -52,7 +52,7 @@ Material:
     - ShadowStengthOverRim: 0.855
     - Toon_Ramp_Offset: 0.597
     - Toon_Ramp_Smoothness: 0.15
-    - _DayNightBlend: 1
+    - _DayNightBlend: 0.787649
     - _Glossiness: 0.5
     - _Smoothness: 0.5
     m_Colors:
